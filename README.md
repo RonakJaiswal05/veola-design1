@@ -1,36 +1,23 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Veola website, Concept A: "Strand"
 
-## Getting Started
+A design concept for the Veola website (combed compact cotton yarn, an Indorama product), prepared by Zik Digital for review. Light, precise and diagrammatic: the whole site is built around the difference between conventional ring yarn and Veola compact yarn, drawn as one strand across the homepage.
 
-First, run the development server:
+This is a draft for review. It is not indexed by search engines (`noindex, nofollow`, a disallow-all `robots.txt` and an `X-Robots-Tag` header).
+
+## Run it
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+npm install
+npm run dev      # http://localhost:3000
+npm run build    # production build
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Next.js (App Router) + TypeScript, plain CSS with the Veola colour tokens as CSS variables (`app/globals.css`). Fonts are self-hosted Noto Sans Display and Noto Sans (`@fontsource`).
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Where things live
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- `content/data.ts`: every fact, label and figure on the site, in one typed file. Values still waiting for Indorama are `null` (type `TBC`) and render as neutral "To be confirmed by Indorama" placeholders, so real data drops in here in one place.
+- `lib/strand.ts`, `components/Strand.tsx`: the generated yarn-strand SVG (homepage hero, comparison panels, 404).
+- `app/api/enquiry/route.ts`: validates the enquiry form and logs the payload server-side. No email is sent yet (inboxes to be confirmed).
+- `legacyRedirects` in `content/data.ts` (applied in `next.config.ts`): old veola.co URL redirects, kept but disabled (`LEGACY_REDIRECTS_ENABLED = false`) until the real launch.
+- `public/images/`: placeholder mill photographs. Replace with full-resolution Indorama photography; each unit can take its own photos in `content/data.ts`.
