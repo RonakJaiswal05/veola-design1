@@ -1,37 +1,37 @@
 {
   "schemaVersion": 2,
-  "generatedAt": "2026-12-03T12:54:25.552273Z",
-  "title": "Design System: Veola Concept A \"The stand\"",
+  "generatedAt": "2026-12-03T12:00:00Z",
+  "title": "Design System: Veola Concept A \"The report\"",
   "extensions": {
     "colorMeta": {
       "veola-teal": {
         "role": "primary",
-        "displayName": "Veola Teal",
+        "displayName": "Veola Teal (rules and graphics only)",
         "canonical": "#14a8a6",
         "tonalRamp": [
-          "#153837",
-          "#1e6c6b",
-          "#1fa7a6",
-          "#21e3e1",
-          "#62dfde",
-          "#9ce2e1",
-          "#cbebeb",
-          "#eef7f7"
+          "#063a39",
+          "#0a5251",
+          "#0e6b6a",
+          "#118584",
+          "#14a8a6",
+          "#5cc4c2",
+          "#a6dfde",
+          "#e0f4f4"
         ]
       },
       "veola-teal-deep": {
         "role": "primary",
-        "displayName": "Deep Teal",
+        "displayName": "Deep Teal (actions, links, note numbers)",
         "canonical": "#0b6e6c",
         "tonalRamp": [
-          "#143838",
-          "#1c6e6c",
-          "#1daaa7",
-          "#1de7e3",
-          "#5fe2df",
-          "#9be4e2",
-          "#cbeceb",
-          "#edf7f7"
+          "#032423",
+          "#063a39",
+          "#095a58",
+          "#0b6e6c",
+          "#2f8a88",
+          "#6aaeac",
+          "#a9d2d1",
+          "#e2f0f0"
         ]
       },
       "veola-teal-hover": {
@@ -39,179 +39,179 @@
         "displayName": "Deep Teal Hover",
         "canonical": "#095a58",
         "tonalRamp": [
-          "#143838",
-          "#1c6e6c",
-          "#1daaa7",
-          "#1de7e2",
-          "#5fe2df",
-          "#9be4e2",
-          "#cbeceb",
-          "#edf7f7"
+          "#021c1b",
+          "#05302f",
+          "#074544",
+          "#095a58",
+          "#2a7775",
+          "#619e9d",
+          "#a3c9c8",
+          "#e0eeee"
         ]
       },
       "veola-teal-tint": {
         "role": "primary",
-        "displayName": "Teal Tint",
+        "displayName": "Teal Tint (open note, selection)",
         "canonical": "#e8f6f6",
         "tonalRamp": [
-          "#1d3030",
-          "#2f5b5b",
-          "#3e8989",
-          "#4cb8b8",
-          "#7ec3c3",
-          "#acd3d3",
-          "#d2e4e4",
-          "#f0f5f5"
+          "#0e4544",
+          "#2f7473",
+          "#5fa1a0",
+          "#91c7c6",
+          "#b8dcdb",
+          "#d3eceb",
+          "#e8f6f6",
+          "#f6fcfc"
         ]
       },
       "veola-violet": {
         "role": "secondary",
-        "displayName": "Veola Violet",
+        "displayName": "Violet (display text only, 24 px and up)",
         "canonical": "#7171b2",
         "tonalRamp": [
-          "#20202d",
-          "#363654",
-          "#4a4a7d",
-          "#5d5da7",
-          "#8989b8",
-          "#b2b2cc",
-          "#d5d5e1",
-          "#f1f1f4"
-        ]
-      },
-      "veola-lavender": {
-        "role": "secondary",
-        "displayName": "Lavender",
-        "canonical": "#aaaad5",
-        "tonalRamp": [
-          "#1f1f2e",
-          "#343456",
-          "#464681",
-          "#5858ac",
-          "#8686bc",
-          "#b0b0ce",
-          "#d4d4e2",
-          "#f0f0f4"
+          "#26264a",
+          "#3a3a6a",
+          "#53538e",
+          "#7171b2",
+          "#8f8fc4",
+          "#aaaad5",
+          "#cfcfe6",
+          "#efeff7"
         ]
       },
       "veola-lavender-tint": {
         "role": "secondary",
-        "displayName": "Lavender Tint",
+        "displayName": "Lavender Tint (tags)",
         "canonical": "#e6e6f2",
         "tonalRamp": [
-          "#1f1f2d",
-          "#353555",
-          "#48487f",
-          "#5b5ba9",
-          "#8888ba",
-          "#b1b1cd",
-          "#d5d5e2",
-          "#f0f0f4"
+          "#3a3a6a",
+          "#5d5d94",
+          "#8484b8",
+          "#aaaad5",
+          "#c8c8e4",
+          "#d9d9ec",
+          "#e6e6f2",
+          "#f5f5fa"
         ]
       },
       "veola-cream-tint": {
         "role": "neutral",
-        "displayName": "Cream Tint",
+        "displayName": "Cream Tint (notices, owed data)",
         "canonical": "#fff7e8",
         "tonalRamp": [
-          "#3c2d10",
-          "#775413",
-          "#ba7e0d",
-          "#fea807",
-          "#f0b951",
-          "#eccd93",
-          "#f0e1c7",
-          "#f8f4ec"
+          "#5c4a22",
+          "#8a713a",
+          "#b89a5c",
+          "#dcc28a",
+          "#efdcb4",
+          "#f8ebd0",
+          "#fff7e8",
+          "#fffcf6"
         ]
       },
       "ink": {
         "role": "neutral",
-        "displayName": "Ink",
+        "displayName": "Ink (text, dark field)",
         "canonical": "#1f2a44",
         "tonalRamp": [
-          "#1e232f",
-          "#323d57",
-          "#435684",
-          "#546fb0",
-          "#8395be",
-          "#afb8d0",
-          "#d4d8e3",
-          "#f0f1f4"
+          "#0c111c",
+          "#151d30",
+          "#1f2a44",
+          "#3a4660",
+          "#5b6680",
+          "#8c95aa",
+          "#c2c8d4",
+          "#eceef2"
+        ]
+      },
+      "ink-field": {
+        "role": "neutral",
+        "displayName": "Ink Field (lit centre of Fig. 2)",
+        "canonical": "#283453",
+        "tonalRamp": [
+          "#111829",
+          "#1c253d",
+          "#283453",
+          "#3f4b6a",
+          "#606b88",
+          "#8f98af",
+          "#c4c9d6",
+          "#edeff4"
         ]
       },
       "slate": {
         "role": "neutral",
-        "displayName": "Slate",
+        "displayName": "Slate (captions, placeholders)",
         "canonical": "#5c6670",
         "tonalRamp": [
-          "#242628",
-          "#40454a",
-          "#5b636c",
-          "#76828e",
-          "#99a1a8",
-          "#bbbfc4",
-          "#d9dbdd",
-          "#f2f2f3"
+          "#1f2328",
+          "#353b41",
+          "#4a5259",
+          "#5c6670",
+          "#7c858e",
+          "#a2a9b0",
+          "#cbd0d4",
+          "#eef0f1"
         ]
       },
       "warm-grey": {
         "role": "neutral",
-        "displayName": "Warm Grey",
+        "displayName": "Warm Grey (row rules)",
         "canonical": "#dddad3",
         "tonalRamp": [
-          "#292723",
-          "#4b473e",
-          "#6f6858",
-          "#928872",
-          "#aba596",
-          "#c5c2ba",
-          "#dedcd9",
-          "#f3f3f1"
+          "#3f3c36",
+          "#615d55",
+          "#8a867c",
+          "#b4b0a6",
+          "#cbc8c0",
+          "#dddad3",
+          "#ebe9e4",
+          "#f8f7f5"
         ]
       },
       "warm-grey-30": {
         "role": "neutral",
-        "displayName": "Warm Grey 30 (floor)",
+        "displayName": "Warm Grey 30 (alternate chapters, footer)",
         "canonical": "#f5f4f2",
         "tonalRamp": [
-          "#292723",
-          "#4b473e",
-          "#6f6758",
-          "#928772",
-          "#aba496",
-          "#c5c1b9",
-          "#dedcd9",
-          "#f3f3f1"
+          "#45433e",
+          "#6b6862",
+          "#97948d",
+          "#c1beb7",
+          "#dddad3",
+          "#ebe9e5",
+          "#f5f4f2",
+          "#fbfbfa"
         ]
       },
       "white": {
         "role": "neutral",
-        "displayName": "White (wall)",
+        "displayName": "Report paper",
         "canonical": "#ffffff",
         "tonalRamp": [
-          "#262626",
-          "#454545",
-          "#636363",
-          "#828282",
-          "#a1a1a1",
-          "#bfbfbf",
-          "#dbdbdb",
-          "#f2f2f2"
+          "#1f2a44",
+          "#5c6670",
+          "#a2a9b0",
+          "#dddad3",
+          "#ebe9e5",
+          "#f5f4f2",
+          "#fbfbfa",
+          "#ffffff"
         ]
       },
       "indorama-blue": {
-        "role": "neutral",
-        "displayName": "Indorama Blue",
+        "role": "tertiary",
+        "displayName": "Indorama Blue (Indorama links only)",
         "canonical": "#263a7f",
         "tonalRamp": [
-          "#1a2032",
-          "#2a3660",
-          "#354a92",
-          "#3f5dc5",
-          "#7689cc",
-          "#a7b2d7",
-          "#d0d5e6",
-          "#eff1f5"
+          "#0e1530",
+          "#18254f",
+          "#263a7f",
+          "#43579a",
+          "#6b7db5",
+          "#9aa7cf",
+          "#c9d0e6",
+          "#eef0f7"
         ]
       },
       "error": {
@@ -219,250 +219,297 @@
         "displayName": "Error",
         "canonical": "#b3261e",
         "tonalRamp": [
-          "#361816",
-          "#682521",
-          "#a12d26",
-          "#da332a",
-          "#d96e68",
-          "#dfa39f",
-          "#eacecd",
-          "#f6efee"
+          "#3d0c0a",
+          "#62140f",
+          "#8a1c16",
+          "#b3261e",
+          "#cc5a53",
+          "#e08f8a",
+          "#efc3c0",
+          "#fbeceb"
         ]
       }
     },
     "typographyMeta": {
-      "hero": {
-        "displayName": "Hero",
-        "purpose": "The home claim only."
+      "cover": {
+        "displayName": "Cover",
+        "purpose": "Home H1 only; 44 / 60 / 80 / 96 px by width; two lines rise once."
       },
       "page-title": {
         "displayName": "Page title",
-        "purpose": "H1 of each inner page's head wall."
+        "purpose": "Inner-page H1; 40 / 56 / 72 px."
       },
       "statement": {
         "displayName": "Statement",
-        "purpose": "Shelf fabric lists, enquiry-counter statement, the counter's yarn answer."
+        "purpose": "Chapter openers and Fig. 2 title; 32 / 44 / 56 px."
       },
-      "stand": {
-        "displayName": "Stand lettering",
-        "purpose": "Section headings lettered on a wall."
+      "band": {
+        "displayName": "Band",
+        "purpose": "Enquiry band heading; 34 / 52 px."
       },
-      "counter-question": {
-        "displayName": "Counter question",
-        "purpose": "\"What are you making?\""
+      "list-display": {
+        "displayName": "List display",
+        "purpose": "Fabric lists, unit countries, milestone years, finder options at 1200 px (32 px)."
       },
-      "sign": {
-        "displayName": "Sign",
-        "purpose": "Unit country on a hanging sign."
+      "result": {
+        "displayName": "Result",
+        "purpose": "Process results, finder options, other-unit links; 24 / 28 px."
       },
       "title": {
         "displayName": "Title",
-        "purpose": "Station names, panel and spec-card titles."
+        "purpose": "Yarn names and the finder answer (Display 400)."
       },
       "lead": {
         "displayName": "Lead",
-        "purpose": "Intros under a claim or page title."
+        "purpose": "Cover lead and page intros; 18 / 19 px."
       },
       "body": {
         "displayName": "Body",
-        "purpose": "Running text, 68ch measure."
+        "purpose": "Running text at 17 px from 1200 px; max 68ch."
       },
-      "label": {
-        "displayName": "Label",
-        "purpose": "Chips, buttons, fact labels, footer heads."
+      "body-mobile": {
+        "displayName": "Body (mobile)",
+        "purpose": "Running text and inputs at 16 px."
       },
-      "small": {
-        "displayName": "Small",
-        "purpose": "Plates, captions, placeholders."
+      "ui": {
+        "displayName": "UI",
+        "purpose": "Buttons (16), nav, labels, contents strip, stage names (15)."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Margin notes, 14/21."
+      },
+      "caption": {
+        "displayName": "Caption",
+        "purpose": "Plate captions, running head, table captions, placeholders, 14/20."
+      },
+      "caption-small": {
+        "displayName": "Small caption",
+        "purpose": "Process-row figure captions and callout letters, 13 px."
       }
     },
     "shadows": [
       {
-        "name": "lightbox-mat",
-        "value": "0 0 0 6px #ffffff, 0 0 0 7px #dddad3",
-        "purpose": "The lightbox frame: white mat and Warm Grey edge, drawn as rings so it never shifts layout. Not a drop shadow."
-      },
-      {
-        "name": "lightbox-backlight",
-        "value": "inset 0 0 0 1px rgb(255 255 255 / 0.22), inset 0 0 48px rgb(255 255 255 / 0.06)",
-        "purpose": "Edge glow of a backlit fabric frame, inside every lightbox."
-      },
-      {
-        "name": "station-hairline",
-        "value": "0 0 0 1px #dddad3",
-        "purpose": "Hairline frame for small station photographs."
+        "name": "fig-target-halo",
+        "value": "0 0 0 3px #e8f6f6",
+        "purpose": "Teal Tint halo on a targeted Fig. n label; the only shadow, and it is a highlight, not elevation."
       }
     ],
     "motion": [
       {
-        "name": "label-print",
-        "value": "320ms cubic-bezier(0.16, 1, 0.3, 1); clip-path inset(0 0 100% 0) -> inset(0), translateY(-6px) -> 0",
-        "purpose": "The counter answer prints like a label on each fabric pick. Instant under prefers-reduced-motion. The only authored motion."
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The one easing for the hero rise and finder swap."
+      },
+      {
+        "name": "hero-rise",
+        "value": "700ms ease-out, translateY(0.32em) + opacity, second line +90ms",
+        "purpose": "Cover headline lines rise once on load. Off under reduced motion."
+      },
+      {
+        "name": "fig2-scrub",
+        "value": "scroll-linked canvas redraw via requestAnimationFrame over a 240vh track (210vh mobile)",
+        "purpose": "Fibres bind into the core as the reader scrolls. Reduced motion: still side-by-side pair."
+      },
+      {
+        "name": "fig2-state",
+        "value": "opacity 250ms ease",
+        "purpose": "State label crossfade at the midpoint of the scrub."
+      },
+      {
+        "name": "finder-wipe",
+        "value": "clip-path inset 560ms ease-out",
+        "purpose": "Answer image wipes in on a new yarn. Off under reduced motion."
+      },
+      {
+        "name": "finder-swap",
+        "value": "opacity + translateY(8px) 380ms ease-out",
+        "purpose": "Answer text swaps on a new fabric. Off under reduced motion."
       },
       {
         "name": "state",
-        "value": "150ms ease",
-        "purpose": "Colour, background and border changes on buttons, links and chips."
+        "value": "150ms ease (colour); 200ms ease (note background)",
+        "purpose": "Hover, focus and pressed states."
       }
     ],
     "breakpoints": [
       {
-        "name": "panels-2",
+        "name": "sm",
         "value": "600px"
       },
       {
-        "name": "tablet",
+        "name": "md",
         "value": "768px"
       },
       {
-        "name": "panels-4",
+        "name": "rh",
         "value": "900px"
       },
       {
-        "name": "desktop-nav",
+        "name": "table",
+        "value": "1000px"
+      },
+      {
+        "name": "nav",
         "value": "1080px"
       },
       {
-        "name": "desktop",
+        "name": "cover",
+        "value": "1100px"
+      },
+      {
+        "name": "lg",
         "value": "1200px"
+      },
+      {
+        "name": "xl",
+        "value": "1280px"
       }
     ]
   },
   "components": [
     {
-      "name": "Counter",
-      "kind": "custom",
-      "refersTo": "counter",
-      "description": "Deep Teal fabric finder: the question, six fabric chips in two groups, and the yarn that fits with a pre-filled sample request.",
-      "html": "<section class=\"ds-counter\"><div><h2>What are you making?</h2><p class=\"ds-hint\">Pick a fabric and we’ll show you the Veola that fits.</p><p class=\"ds-group\">Knitting, waxed</p><div class=\"ds-opts\"><label class=\"ds-chip\"><input type=\"radio\" name=\"f\" checked><span>Single jersey</span></label><label class=\"ds-chip\"><input type=\"radio\" name=\"f\"><span>Rib</span></label><label class=\"ds-chip\"><input type=\"radio\" name=\"f\"><span>Interlock</span></label></div></div><div class=\"ds-answer\"><p class=\"ds-yarn\">Veola combed compact, for knitting</p><p class=\"ds-units\">Other units to be confirmed by Indorama.</p><div class=\"ds-actions\"><a class=\"ds-btn-inverse\" href=\"#\">Request a sample</a><a href=\"#\">See the yarn</a></div></div></section>",
-      "css": ".ds-counter{display:grid;gap:28px;grid-template-columns:minmax(0,5fr) minmax(0,6fr);background:var(--veola-teal-deep,#0b6e6c);color:#fff;border-radius:2px;padding:36px 40px 40px;font-family:'Noto Sans',Arial,sans-serif}.ds-counter h2{margin:0;font-family:'Noto Sans Display','Noto Sans',sans-serif;font-weight:500;font-size:32px;line-height:38px;letter-spacing:-0.01em}.ds-hint,.ds-group,.ds-units{color:rgb(255 255 255/.86);font-size:14px;margin:6px 0}.ds-group{font-weight:600;margin-top:20px}.ds-opts{display:flex;flex-wrap:wrap;gap:8px}.ds-chip{position:relative}.ds-chip input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.ds-chip span{display:flex;align-items:center;min-height:44px;padding:8px 14px;border:1px solid rgb(255 255 255/.55);border-radius:2px;font-weight:600;font-size:15px;transition:background-color 150ms ease,color 150ms ease}.ds-chip input:hover+span{border-color:#fff;background:rgb(255 255 255/.08)}.ds-chip input:checked+span{background:#fff;color:#0b6e6c}.ds-chip input:focus-visible+span{outline:2px solid #fff;outline-offset:2px}.ds-answer{border-left:1px solid rgb(255 255 255/.35);padding-left:48px;display:flex;flex-direction:column}.ds-yarn{margin:0;font-family:'Noto Sans Display','Noto Sans',sans-serif;font-weight:300;font-size:38px;line-height:44px;letter-spacing:-0.015em}.ds-actions{margin-top:auto;padding-top:24px;display:flex;gap:8px 24px;align-items:center}.ds-actions a{color:#fff;font-weight:600}.ds-btn-inverse{background:#fff;color:#0b6e6c!important;padding:12px 24px;border-radius:2px;text-decoration:none;min-height:48px;display:inline-flex;align-items:center}.ds-btn-inverse:hover{background:#e8f6f6}"
-    },
-    {
       "name": "Primary Button",
       "kind": "button",
       "refersTo": "button-primary",
-      "description": "Deep Teal fill for the main action on a wall; the header 'Enquire'.",
-      "html": "<a class=\"ds-btn-primary\" href=\"#\">Send an enquiry</a>",
-      "css": ".ds-btn-primary{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border:1.5px solid transparent;border-radius:2px;background:var(--veola-teal-deep,#0b6e6c);color:#fff;font:600 16px/24px 'Noto Sans',Arial,sans-serif;text-decoration:none;transition:background-color 150ms ease}.ds-btn-primary:hover{background:var(--veola-teal-hover,#095a58)}.ds-btn-primary:focus-visible{outline:2px solid #0b6e6c;outline-offset:2px}"
+      "description": "Request a sample, Enquire, Send.",
+      "html": "<a class=\"ds-btn ds-btn-primary\" href=\"#\">Request a sample</a>",
+      "css": ".ds-btn{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:12px 24px;border:1.5px solid transparent;border-radius:2px;font-family:'Noto Sans',Arial,sans-serif;font-weight:600;font-size:16px;line-height:24px;text-decoration:none;transition:background-color 150ms ease,color 150ms ease}.ds-btn-primary{background:var(--veola-teal-deep,#0b6e6c);color:#fff}.ds-btn-primary:hover{background:var(--veola-teal-hover,#095a58)}.ds-btn:focus-visible{outline:2px solid var(--veola-teal-deep,#0b6e6c);outline-offset:2px}"
     },
     {
       "name": "Secondary Button",
       "kind": "button",
       "refersTo": "button-secondary",
-      "description": "White with a Deep Teal border, beside a primary.",
-      "html": "<a class=\"ds-btn-secondary\" href=\"#\">Download spec sheet</a>",
-      "css": ".ds-btn-secondary{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border:1.5px solid #0b6e6c;border-radius:2px;background:#fff;color:#0b6e6c;font:600 16px/24px 'Noto Sans',Arial,sans-serif;text-decoration:none;transition:background-color 150ms ease}.ds-btn-secondary:hover{background:#e8f6f6;color:#095a58}.ds-btn-secondary:focus-visible{outline:2px solid #0b6e6c;outline-offset:2px}"
+      "description": "Second action beside a primary.",
+      "html": "<a class=\"ds-btn2\" href=\"#\">Find the yarn for your fabric</a>",
+      "css": ".ds-btn2{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border:1.5px solid var(--veola-teal-deep,#0b6e6c);border-radius:2px;background:#fff;color:var(--veola-teal-deep,#0b6e6c);font-family:'Noto Sans',Arial,sans-serif;font-weight:600;font-size:16px;line-height:24px;text-decoration:none;transition:background-color 150ms ease}.ds-btn2:hover{background:var(--veola-teal-tint,#e8f6f6);color:var(--veola-teal-hover,#095a58)}.ds-btn2:focus-visible{outline:2px solid var(--veola-teal-deep,#0b6e6c);outline-offset:2px}"
     },
     {
-      "name": "Lightbox",
-      "kind": "card",
-      "refersTo": null,
-      "description": "Real Indorama photograph in a backlit frame: 6px white mat, 1px Warm Grey edge, square corners, Slate plate below.",
-      "html": "<figure class=\"ds-light\"><div class=\"ds-light-frame\"></div><figcaption>Cones at the Indonesia unit, Purwakarta</figcaption></figure>",
-      "css": ".ds-light{margin:8px;max-width:420px}.ds-light-frame{position:relative;aspect-ratio:4/3;background:#1f2a44;box-shadow:0 0 0 6px #fff,0 0 0 7px #dddad3}.ds-light-frame::after{content:'';position:absolute;inset:0;box-shadow:inset 0 0 0 1px rgb(255 255 255/.22),inset 0 0 48px rgb(255 255 255/.06)}.ds-light figcaption{padding-top:16px;font:14px/20px 'Noto Sans',Arial,sans-serif;color:#5c6670}"
-    },
-    {
-      "name": "Spec Card on a leader line",
-      "kind": "card",
-      "refersTo": "spec-card",
-      "description": "Teal Tint label hung from a 1px Ink leader line ending in a ringed terminal.",
-      "html": "<div class=\"ds-spec-wrap\"><article class=\"ds-spec\"><ul><li>Single jersey</li><li>Rib</li><li>Interlock</li></ul><a href=\"#\">Veola combed compact, for knitting</a></article></div>",
-      "css": ".ds-spec-wrap{padding-top:72px}.ds-spec{position:relative;background:#e8f6f6;border-radius:2px;padding:24px 24px 28px;color:#1f2a44}.ds-spec::before{content:'';position:absolute;left:32px;bottom:100%;height:60px;width:1px;background:#1f2a44}.ds-spec::after{content:'';position:absolute;left:28px;bottom:calc(100% + 56px);width:9px;height:9px;border-radius:50%;background:#fff;border:1px solid #1f2a44}.ds-spec ul{margin:0;padding:0;list-style:none;font-family:'Noto Sans Display','Noto Sans',sans-serif;font-weight:300;font-size:36px;line-height:42px;letter-spacing:-0.015em}.ds-spec a{display:inline-flex;min-height:44px;align-items:center;margin-top:8px;font:600 16px 'Noto Sans',sans-serif;color:#0b6e6c;text-decoration:underline;text-decoration-thickness:1.5px;text-underline-offset:4px}.ds-spec a:hover{color:#095a58}"
-    },
-    {
-      "name": "Hanging Sign",
+      "name": "Note marker and note",
       "kind": "custom",
-      "refersTo": "sign-plate",
-      "description": "Unit sign: white plate, 1px Ink border, two 32px wires from a 2px Ink rail.",
-      "html": "<div class=\"ds-rail\"><div class=\"ds-sign\"><h3>Uzbekistan</h3><p>Kokand, Fergana Valley</p></div></div>",
-      "css": ".ds-rail{border-top:2px solid #1f2a44;padding-top:32px}.ds-sign{position:relative;display:inline-block;padding:12px 18px 14px;background:#fff;border:1px solid #1f2a44;border-radius:2px}.ds-sign::before,.ds-sign::after{content:'';position:absolute;bottom:100%;width:1px;height:32px;background:#1f2a44}.ds-sign::before{left:18px}.ds-sign::after{right:18px}.ds-sign h3{margin:0;font:500 24px/30px 'Noto Sans Display','Noto Sans',sans-serif;color:#1f2a44}.ds-sign p{margin:0;font:15px/22px 'Noto Sans',sans-serif;color:#5c6670}"
+      "refersTo": "note-marker",
+      "description": "Every claim carries a numbered marker; hovering it lights its note in Teal Tint.",
+      "html": "<div class=\"ds-ns\"><p class=\"ds-claim\">Cotton yarn, without the fuzz.<a class=\"ds-nm\" href=\"#\">1</a></p><div class=\"ds-note\"><span class=\"ds-note-n\">1</span><p>Fibres are condensed before twist, so they are bound into the core. <a href=\"#\">Why compact yarn runs better</a></p></div></div>",
+      "css": ".ds-ns{font-family:'Noto Sans',Arial,sans-serif;color:#1f2a44;max-width:360px}.ds-claim{font-family:'Noto Sans Display','Noto Sans',sans-serif;font-weight:300;font-size:36px;line-height:40px;letter-spacing:-0.03em;margin:0 0 16px}.ds-nm{display:inline-grid;place-items:center;min-width:22px;height:22px;margin-left:4px;vertical-align:super;border:1px solid #0b6e6c;border-radius:2px;background:#fff;font-size:12px;font-weight:600;line-height:1;color:#0b6e6c;text-decoration:none;letter-spacing:0;transition:background-color 150ms ease,color 150ms ease}.ds-nm:hover,.ds-nm:focus-visible{background:#0b6e6c;color:#fff;outline:none}.ds-note{display:grid;grid-template-columns:22px 1fr;gap:12px;padding:12px 8px 14px;border-top:1px solid #1f2a44;border-bottom:1px solid #dddad3;font-size:14px;line-height:21px;transition:background-color 200ms ease}.ds-note p{margin:0}.ds-note a{color:#0b6e6c;font-weight:600;text-underline-offset:4px}.ds-note-n{display:inline-grid;place-items:center;width:22px;height:22px;border:1px solid #0b6e6c;border-radius:2px;font-size:12px;font-weight:600;color:#0b6e6c}.ds-ns:has(.ds-nm:hover) .ds-note{background:#e8f6f6}.ds-ns:has(.ds-nm:hover) .ds-note-n{background:#0b6e6c;color:#fff}"
     },
     {
-      "name": "Empty Lightbox",
+      "name": "Plate",
       "kind": "card",
-      "refersTo": "empty-lightbox",
-      "description": "Designed stand-in where a unit has no photography yet (Turkey).",
-      "html": "<div class=\"ds-empty\"><p>Photography of the Turkey unit to be supplied by Indorama.</p></div>",
-      "css": ".ds-empty{display:flex;align-items:flex-end;aspect-ratio:4/3;max-width:420px;padding:20px;background:#e8f6f6;border:1px solid #dddad3;color:#1f2a44}.ds-empty p{margin:0;max-width:26ch;font:14px/22px 'Noto Sans',sans-serif;background:#fff;padding:8px 12px;border-radius:2px}"
+      "refersTo": "plate",
+      "description": "A square-cornered photograph captioned Fig. n with place and unit.",
+      "html": "<figure class=\"ds-plate\"><div class=\"ds-plate-img\"></div><figcaption><a href=\"#\">Fig. 1</a> Spinning frame, Indonesia unit, Purwakarta.</figcaption></figure>",
+      "css": ".ds-plate{margin:0;max-width:360px;font-family:'Noto Sans',Arial,sans-serif}.ds-plate-img{aspect-ratio:3/2;background:#f5f4f2 repeating-linear-gradient(90deg,#dddad3 0 1px,transparent 1px 12px)}.ds-plate figcaption{margin-top:10px;font-size:14px;line-height:20px;color:#5c6670}.ds-plate figcaption a{color:#1f2a44;font-weight:600;text-decoration:none}.ds-plate figcaption a:hover{color:#0b6e6c;text-decoration:underline}"
     },
     {
-      "name": "Fascia Navigation",
+      "name": "Running head",
       "kind": "nav",
-      "refersTo": null,
-      "description": "White sticky header with a 4px Veola Teal top edge; current page Deep Teal with a 2px teal underbar.",
-      "html": "<header class=\"ds-fascia\"><span class=\"ds-logo\">Veola</span><nav><a href=\"#\">Yarns</a><a href=\"#\" aria-current=\"page\">Why Veola</a><a href=\"#\">Manufacturing</a></nav><a class=\"ds-enq\" href=\"#\">Enquire</a></header>",
-      "css": ".ds-fascia{display:flex;align-items:center;gap:16px;height:72px;padding:0 24px;background:#fff;border-top:4px solid #14a8a6;border-bottom:1px solid #dddad3;font-family:'Noto Sans',sans-serif}.ds-logo{font-weight:600;color:#1f2a44;margin-right:auto}.ds-fascia nav{display:flex;gap:4px}.ds-fascia nav a{position:relative;display:inline-flex;align-items:center;min-height:44px;padding:8px 10px;color:#1f2a44;font-size:15px;text-decoration:none}.ds-fascia nav a:hover,.ds-fascia nav a[aria-current=page]{color:#0b6e6c}.ds-fascia nav a[aria-current=page]::after{content:'';position:absolute;left:10px;right:10px;bottom:4px;height:2px;background:#14a8a6}.ds-enq{display:inline-flex;align-items:center;min-height:44px;padding:10px 20px;border-radius:2px;background:#0b6e6c;color:#fff;font-weight:600;font-size:15px;text-decoration:none}.ds-enq:hover{background:#095a58}"
+      "refersTo": "running-head",
+      "description": "Sticky under the header from 900 px: report title left, current chapter right, 1 px Veola Teal rule.",
+      "html": "<div class=\"ds-rh\"><span>Veola, combed compact cotton yarn. An Indorama product.</span><b>From bale to cone</b></div>",
+      "css": ".ds-rh{display:flex;justify-content:space-between;align-items:center;gap:24px;height:40px;padding:0 16px;background:#fff;border-bottom:1px solid #14a8a6;font-family:'Noto Sans',Arial,sans-serif;font-size:14px;line-height:20px;color:#5c6670}.ds-rh b{color:#1f2a44;font-weight:600}"
     },
     {
-      "name": "Text Input",
+      "name": "Chapter opener",
+      "kind": "custom",
+      "refersTo": "statement",
+      "description": "1 px Veola Teal rule, a Display Light statement, a side line and link.",
+      "html": "<div class=\"ds-ch\"><h2>From bale to cone, every stage removes something.</h2><a href=\"#\">How each stage is controlled</a></div>",
+      "css": ".ds-ch{display:grid;grid-template-columns:7fr 4fr;gap:16px 48px;align-items:end;padding-top:20px;border-top:1px solid #14a8a6;font-family:'Noto Sans',Arial,sans-serif}.ds-ch h2{margin:0;font-family:'Noto Sans Display','Noto Sans',sans-serif;font-weight:300;font-size:44px;line-height:50px;letter-spacing:-0.025em;color:#1f2a44}.ds-ch a{color:#0b6e6c;font-weight:600;text-decoration-thickness:1.5px;text-underline-offset:4px}.ds-ch a:hover{color:#095a58}"
+    },
+    {
+      "name": "Finder option",
+      "kind": "chip",
+      "refersTo": "finder-option-selected",
+      "description": "Pick the fabric you make; selected rows turn Teal Tint.",
+      "html": "<div class=\"ds-fo\"><label><input type=\"radio\" name=\"f\" checked><span>Single jersey</span></label><label><input type=\"radio\" name=\"f\"><span>Rib</span></label></div>",
+      "css": ".ds-fo{max-width:420px;border-top:1px solid #1f2a44}.ds-fo label{position:relative;display:block;border-bottom:1px solid #dddad3;cursor:pointer}.ds-fo input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}.ds-fo span{display:flex;justify-content:space-between;align-items:center;min-height:60px;padding:8px 4px;font-family:'Noto Sans Display','Noto Sans',sans-serif;font-weight:300;font-size:28px;line-height:34px;letter-spacing:-0.01em;color:#1f2a44;transition:color 150ms ease,background-color 150ms ease,padding 250ms cubic-bezier(0.16,1,0.3,1)}.ds-fo span::after{content:'';width:18px;height:18px;border:1.5px solid #5c6670;border-radius:50%}.ds-fo label:hover span{color:#0b6e6c}.ds-fo input:checked+span{padding-inline:14px;background:#e8f6f6;color:#0b6e6c;font-weight:400}.ds-fo input:checked+span::after{border-color:#0b6e6c;box-shadow:inset 0 0 0 3.5px #e8f6f6,inset 0 0 0 9px #0b6e6c}.ds-fo input:focus-visible+span{outline:2px solid #0b6e6c;outline-offset:2px}"
+    },
+    {
+      "name": "Text input",
       "kind": "input",
       "refersTo": "input",
       "description": "Enquiry form field.",
-      "html": "<label class=\"ds-field\"><span>Company</span><input class=\"ds-input\" type=\"text\"></label>",
-      "css": ".ds-field{display:grid;gap:8px;font:600 15px/20px 'Noto Sans',sans-serif;color:#1f2a44;max-width:360px}.ds-input{height:48px;padding:11px 14px;border:1px solid #5c6670;border-radius:2px;background:#fff;color:#1f2a44;font:400 16px 'Noto Sans',sans-serif}.ds-input:hover{border-color:#1f2a44}.ds-input:focus-visible{outline:2px solid #0b6e6c;outline-offset:2px}"
+      "html": "<label class=\"ds-field\"><span>Company</span><input class=\"ds-input\" placeholder=\"Your company\"></label>",
+      "css": ".ds-field{display:block;max-width:360px;font-family:'Noto Sans',Arial,sans-serif}.ds-field span{display:block;margin-bottom:6px;font-size:15px;line-height:20px;font-weight:600;color:#1f2a44}.ds-input{width:100%;min-height:48px;padding:11px 14px;border:1px solid #5c6670;border-radius:2px;background:#fff;font-size:16px;line-height:24px;color:#1f2a44;transition:border-color 150ms ease}.ds-input:hover{border-color:#1f2a44}.ds-input:focus-visible{outline:2px solid #0b6e6c;outline-offset:2px}.ds-input::placeholder{color:#5c6670}"
+    },
+    {
+      "name": "Tag",
+      "kind": "chip",
+      "refersTo": "tag",
+      "description": "End use, finish and unit tags.",
+      "html": "<span class=\"ds-tag\">Knitting</span> <span class=\"ds-tag\">Waxed</span>",
+      "css": ".ds-tag{display:inline-flex;align-items:center;min-height:28px;padding:2px 10px;border-radius:2px;background:#e6e6f2;color:#1f2a44;font-family:'Noto Sans',Arial,sans-serif;font-size:14px;line-height:20px;font-weight:600}"
+    },
+    {
+      "name": "Enquiry band",
+      "kind": "custom",
+      "refersTo": "enquiry-band",
+      "description": "The Deep Teal foot of every page.",
+      "html": "<section class=\"ds-band\"><h2>Send us your fabric spec. We'll tell you which Veola fits.</h2><a href=\"#\">Send an enquiry</a></section>",
+      "css": ".ds-band{padding:48px 32px;background:#0b6e6c;color:#fff;font-family:'Noto Sans',Arial,sans-serif}.ds-band h2{margin:0 0 28px;max-width:18em;font-family:'Noto Sans Display','Noto Sans',sans-serif;font-weight:300;font-size:34px;line-height:40px;letter-spacing:-0.02em}.ds-band a{display:inline-flex;align-items:center;min-height:48px;padding:12px 24px;border-radius:2px;background:#fff;color:#0b6e6c;font-weight:600;text-decoration:none;transition:background-color 150ms ease}.ds-band a:hover{background:#e8f6f6;color:#095a58}.ds-band a:focus-visible{outline:2px solid #fff;outline-offset:2px}"
     }
   ],
   "narrative": {
-    "northStar": "The Stand",
-    "overview": "**Creative North Star: \"The Stand\"**\n\nTechnical yarn buyers meet suppliers at a trade-fair stand: a white wall, a backlit photograph of the mill, cones on a shelf, unit signs hanging overhead, and someone at the counter asking what you are making. The site is built as that stand. Pages are white laminate walls standing on a Warm Grey 30 floor; real Indorama photography hangs in square-cornered lightboxes with a white mat; the only Deep Teal surfaces are counters, the places where a visitor talks to Veola. The home page opens on the counter question, answered with the yarn that fits.\n\nThe stand has exactly four depths: floor (Warm Grey 30), wall (White), lightbox (photography) and counter (Deep Teal). Everything else is lettering, lines and labels on those depths: hanging sign plates on 1px Ink wires, Teal Tint spec cards hung from 1px Ink leader lines, a single unbroken Veola Teal line through the six bale-to-cone stations. Each wall carries one subject and leaves the rest empty. Missing data stays honest: \"To be confirmed by Indorama\" in Slate, a grey bar, or, where a unit has no photography, a designed empty lightbox.\n\nColour, type families, the 2px corner and logo usage are fixed by the client's brand guidelines; this file records how the stand applies them. It replaces the earlier \"Strand\" world entirely.",
+    "northStar": "The Annual Report",
+    "overview": "The site reads like the report a listed materials company publishes: white report paper, Ink type, large confident statements in Display Light, real Indorama photographs set as square-cornered plates, each captioned \"Fig. n\" with its place, and a small numbered note on every claim that leads to its evidence or says what Indorama must still supply. Tables, definition rows and captions do the explaining; there are no icon cards, stat bars or decorative blocks.\n\nOne demonstration carries the creative weight: Fig. 2, a dark-field, scroll-scrubbed drawing of the yarn up close, turning from ring-spun fuzz into clean compact yarn with lettered callouts A and B. Everything else is still. Colour, type families, the 2 px corner and logo usage are fixed by the client's brand guidelines (CLAUDE.md §4); this file records how the report applies them. It replaces the \"Strand\" and \"The stand\" worlds entirely.",
     "keyCharacteristics": [
-      "Four depths only: floor, wall, lightbox, counter. Nothing else gets its own surface.",
-      "Walls align to one panel module: 1 column on phones, 2 from 600px, 4 from 900px.",
-      "Photography is always real Indorama photography in a lightbox frame; no photo floats unframed.",
-      "Deep Teal surfaces are counters: the fabric finder and the enquiry counter at the foot of each page.",
-      "One authored motion: the counter's answer prints like a label on each pick. Nothing animates on scroll."
+      "White paper ground, Ink text, Deep Teal only for actions, links and note numbers.",
+      "Veola Teal appears as 1 px rules (running head, chapter openers) and drawn graphics, never as text.",
+      "Statements in Noto Sans Display Light, 32 to 96 px, tight negative tracking.",
+      "Every photograph is a plate with a linked \"Fig. n\" caption naming place and unit.",
+      "Every claim carries a numbered note marker; a marker lights its note and a note its marker.",
+      "Two dark surfaces only: Fig. 2 (Ink dark field) and the Deep Teal enquiry band.",
+      "One hero rise, one scroll scrub, one finder swap; nothing else moves on scroll."
     ],
     "rules": [
       {
-        "name": "The Counter Rule",
-        "body": "A Deep Teal surface means \"talk to Veola\": the fabric finder and the enquiry counter. Deep Teal also fills primary buttons and colours links, but it is never a decorative section band.",
+        "name": "The Hairline Teal Rule",
+        "body": "Veola Teal (#14A8A6) is a 1 px rule or a drawn line. It never sets text and never sits behind text.",
         "section": "colors"
       },
       {
-        "name": "The Teal Never Speaks Rule",
-        "body": "Veola Teal (2.9:1 on white) draws edges, lines and dots; any teal text or fill a visitor reads from uses Deep Teal.",
+        "name": "The Action Colour Rule",
+        "body": "If it is Deep Teal, it is clickable or it is a note number. Decorative Deep Teal text does not exist.",
         "section": "colors"
       },
       {
-        "name": "The Two Cuts Rule",
-        "body": "Light for what Veola states, Medium for what the stand is lettered with. Weight 300 is Display only, at 20px and above.",
+        "name": "The Two Dark Surfaces Rule",
+        "body": "Ink appears as a surface only for Fig. 2 (and its still version on Why Veola) and the image lightbox; Deep Teal only for the enquiry band. Chapters alternate White and Warm Grey 30.",
+        "section": "colors"
+      },
+      {
+        "name": "The Light Statement Rule",
+        "body": "Every statement 24 px and up is Display Light (300) with negative tracking; Regular (400) is for names and selections, Medium (500) only for small headings.",
         "section": "typography"
       },
       {
-        "name": "The Sentence Case Rule",
-        "body": "All headings, buttons, chips and labels are sentence case; there is no uppercase or letter-spaced label style.",
+        "name": "The Caption Voice Rule",
+        "body": "Figures and tables speak in one form: bold Ink \"Fig. n\" or \"Table n\", then the subject, place and unit in Slate.",
         "section": "typography"
       },
       {
-        "name": "The One Subject Rule",
-        "body": "Each wall carries one subject and no panel carries more than two short blocks of copy; the rest of the wall stays empty on purpose.",
-        "section": "layout"
-      },
-      {
-        "name": "The Four Depths Rule",
-        "body": "Floor, wall, lightbox, counter. A new element joins one of those planes or is a line on it; it never gets a fifth surface.",
+        "name": "The Paper Rule",
+        "body": "Nothing floats. If something needs separating, give it a rule or a tonal ground, never a shadow.",
         "section": "elevation"
       }
     ],
     "dos": [
-      "**Do** keep to the four depths: Warm Grey 30 floor, White wall, framed lightbox, Deep Teal counter.",
-      "**Do** align every wall to the panel module (1 / 2 / 4) and show a panel joint only where two panels meet.",
-      "**Do** frame every photograph as a lightbox (6px White mat, 1px Warm Grey edge, square corners) with a Slate plate naming what and where.",
-      "**Do** show a unit with no photography as the designed empty lightbox, never a substitute photo from another unit.",
-      "**Do** hang labels from 1px Ink lines: spec cards on leader lines, unit signs on two wires from a 2px Ink rail.",
-      "**Do** keep the six stations on one unbroken Veola Teal line.",
-      "**Do** order the units west to east: Turkey, Uzbekistan, Indonesia.",
-      "**Do** use the standalone logo on the white fascia and the endorsed lock-up in the footer; white logo and symbol only on Deep Teal.",
-      "**Do** show missing figures as \"To be confirmed by Indorama\" or a grey bar."
+      "Do put a numbered note marker on every factual claim, and give every note an evidence link or a Slate line naming what Indorama must supply.",
+      "Do caption every photograph as a plate: bold \"Fig. n\" link, then subject, place and unit.",
+      "Do open every table, list of rows, note list and contents strip with a 1 px Ink rule and separate rows with 1 px Warm Grey.",
+      "Do open each chapter with a 1 px Veola Teal rule and one statement in Display Light; keep the statement under 15em.",
+      "Do set statements 24 px and up in Display Light (300) with negative tracking, and use tabular numerals in tables, notes and figure numbers.",
+      "Do keep chapters alternating White and Warm Grey 30, and keep 2 px corners on every control.",
+      "Do keep motion to the hero rise (under 700 ms), the Fig. 2 scrub and the finder swap, each with a reduced-motion state."
     ],
     "donts": [
-      "**Don't** use Deep Teal as a decorative band or section background; a Deep Teal surface is a counter.",
-      "**Don't** put Veola Teal behind or as text, and don't place the full-colour logo on teal.",
-      "**Don't** add drop shadows, floating cards, gradients or a fifth surface colour.",
-      "**Don't** use stock, AI-generated or posed photography, or a photograph whose visible text states an unconfirmed fact.",
-      "**Don't** animate anything except the counter's label print; nothing moves on scroll.",
-      "**Don't** add uppercase or letter-spaced eyebrow labels, or arrows and icons in buttons and links.",
-      "**Don't** use any font outside Noto Sans Display and Noto Sans, or Display Light below 20px."
+      "Don't set any text in Veola Teal (#14A8A6) or place text on it; it is for 1 px rules and drawn lines.",
+      "Don't number chapters or put labels above chapter statements; note, figure, table and process-stage numbers are the only sequence numerals.",
+      "Don't add dark sections beyond Fig. 2 and the enquiry band.",
+      "Don't use shadows, rounded cards, icon cards, stat bars, carousels or scroll-triggered fades on sections.",
+      "Don't round or border photographs, or use photography that is not real Indorama mill or cotton imagery.",
+      "Don't fill missing data with a number; use the placeholder text or bar.",
+      "Don't add arrows to links or buttons; links are underlined Deep Teal text."
     ]
   }
 }
