@@ -62,9 +62,11 @@ export default function EnquiryForm({
     const yarn = p.get("yarn");
     const unit = p.get("unit");
     const type = p.get("type");
+    const fabric = p.get("fabric")?.slice(0, 40);
     // eslint-disable-next-line react-hooks/set-state-in-effect
     setValues((v) => ({
       ...v,
+      message: fabric && !v.message ? `Fabric: ${fabric}` : v.message,
       yarn: yarn && yarns.some((y) => y.slug === yarn) ? yarn : v.yarn,
       unit: unit && unitBySlug(unit) ? unit : v.unit,
       type: type && (enquiryTypes as readonly string[]).includes(type) ? type : v.type,

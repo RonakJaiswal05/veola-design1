@@ -1,5 +1,5 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { Light } from "@/components/Stand";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import EnquiryForm from "@/components/EnquiryForm";
@@ -51,22 +51,21 @@ export default async function YarnPage({ params }: PageProps<"/yarns/[slug]">) {
               </span>
             ))}
           </div>
-          <h1 className="t-h1 mt-16">{y.name}</h1>
+          <h1 className="t-stand mt-16">{y.name}</h1>
           <p className="t-lead t-slate mt-16">{y.line}</p>
 
-          <div className="photo photo--3x2 mt-32">
-            <Image
-              src={y.photo.src}
-              alt={y.photo.alt}
-              width={y.photo.width}
-              height={y.photo.height}
-              sizes="(min-width: 1200px) 660px, (min-width: 1024px) 55vw, 100vw"
-              priority
-            />
-          </div>
+          <Light
+            img={y.photo}
+            className="split-light__photo mt-32"
+            sizes="(min-width: 1200px) 660px, (min-width: 1024px) 55vw, 100vw"
+            priority
+          />
+          <p className="plate">
+            <span>{y.photoPlate}</span>
+          </p>
 
           <section className="mt-48" aria-labelledby="spec-title">
-            <h2 id="spec-title" className="t-label">
+            <h2 id="spec-title" className="t-h2">
               Specification
             </h2>
             <table className="spec mt-16">
@@ -133,10 +132,10 @@ export default async function YarnPage({ params }: PageProps<"/yarns/[slug]">) {
           </section>
 
           <section className="mt-48" aria-labelledby="fabrics-title">
-            <h2 id="fabrics-title" className="t-label">
+            <h2 id="fabrics-title" className="t-h2">
               Made for
             </h2>
-            <ul className="range__fabrics">
+            <ul className="plinth__fabrics">
               {y.fabrics.map((f) => (
                 <li key={f}>{f}</li>
               ))}

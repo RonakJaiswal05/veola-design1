@@ -12,17 +12,19 @@ export const metadata: Metadata = {
 export default function SustainabilityPage() {
   return (
     <>
-      <Breadcrumb items={[{ label: "Sustainability" }]} />
-      <PageHead
-        title="Measured, certified, published"
-        intro="We only publish what we can measure or certify. Each item links to its evidence."
-      />
-      <section className="section section--rule" aria-label="Sustainability items" style={{ paddingTop: 48 }}>
+      <div className="wall wall--joints">
+        <Breadcrumb items={[{ label: "Sustainability" }]} />
+        <PageHead
+          title="Measured, certified, published"
+          intro="We only publish what we can measure or certify. Each item links to its evidence."
+        />
+      </div>
+      <section className="wall wall-pad" aria-label="Sustainability items" style={{ paddingTop: 16 }}>
         <div className="wrap">
           <ul className="rule-list rule-list--ink">
             {sustainabilityBlocks.map((b) => (
               <li key={b.heading} className="sus-row">
-                <h2 className="t-h1">{b.heading}</h2>
+                <h2 className="t-stand">{b.heading}</h2>
                 <div>
                   {b.evidence ? (
                     <p>{b.evidence}</p>

@@ -13,11 +13,13 @@ export const metadata: Metadata = {
 export default function ResourcesPage() {
   return (
     <>
-      <Breadcrumb items={[{ label: "Resources" }]} />
-      <PageHead
-        title="Spec sheets and certificates"
-        intro="One list of every Veola document. PDFs open without a form. Expired certificates are removed automatically."
-      />
+      <div className="wall wall--joints">
+        <Breadcrumb items={[{ label: "Resources" }]} />
+        <PageHead
+          title="Spec sheets and certificates"
+          intro="One list of every Veola document. PDFs open without a form. Expired certificates are removed automatically."
+        />
+      </div>
       <section className="wrap" style={{ paddingBottom: "var(--section-pad)" }} aria-label="Documents">
         <Suspense fallback={<ResourceListView f={{ type: "all", yarn: "all", unit: "all" }} />}>
           <ResourceList />

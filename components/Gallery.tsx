@@ -6,7 +6,7 @@ import type { ImageRef } from "@/content/data";
 
 /**
  * 2×2 unit gallery (reference/mockups/unit.png): three photographs and a
- * "+ Gallery" tile that opens every photograph in a native <dialog> lightbox.
+ * "All photographs" tile that opens every photograph in a native <dialog> lightbox.
  */
 export default function Gallery({ images }: { images: ImageRef[] }) {
   const dialogRef = useRef<HTMLDialogElement>(null);
@@ -50,7 +50,7 @@ export default function Gallery({ images }: { images: ImageRef[] }) {
             onClick={() => open(0)}
             aria-label={`Open the gallery, ${images.length} photographs`}
           >
-            + Gallery
+            All photographs
           </button>
         </li>
       </ul>

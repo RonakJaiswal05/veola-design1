@@ -26,11 +26,13 @@ async function PostError({ searchParams }: { searchParams: PageProps<"/enquire">
 export default function EnquirePage({ searchParams }: PageProps<"/enquire">) {
   return (
     <>
-      <Breadcrumb items={[{ label: "Enquire" }]} />
-      <PageHead
-        title="Talk to our yarn team"
-        intro="Quotes, samples and technical questions. Tell us what you’re making and we’ll route you to the right unit."
-      />
+      <div className="wall wall--joints">
+        <Breadcrumb items={[{ label: "Enquire" }]} />
+        <PageHead
+          title="Talk to our yarn team"
+          intro="Quotes, samples and technical questions. Tell us what you’re making and we’ll route you to the right unit."
+        />
+      </div>
       <div className="wrap enquire-layout">
         <section aria-label="Enquiry form" className="enquire-layout__form">
           <Suspense fallback={null}>

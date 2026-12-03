@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
+import { Light } from "@/components/Stand";
 import { Breadcrumb, EnquiryBand, PageHead, Tbc } from "@/components/ui";
-import { newsItems, site } from "@/content/data";
+import { newsItems, photos, site } from "@/content/data";
 
 export const metadata: Metadata = {
   title: "About Veola",
@@ -18,13 +19,15 @@ const timeline = [
 export default function AboutPage() {
   return (
     <>
-      <Breadcrumb items={[{ label: "About" }]} />
-      <PageHead title="Veola, an Indorama product" />
+      <div className="wall wall--joints">
+        <Breadcrumb items={[{ label: "About" }]} />
+        <PageHead title="Veola, an Indorama product" />
+      </div>
 
-      <section className="section section--rule" aria-labelledby="name-h" style={{ paddingTop: 48 }}>
-        <div className="wrap split split--5-7">
+      <section className="wall wall-pad" aria-labelledby="name-h" style={{ paddingTop: 16 }}>
+        <div className="wrap split-light">
           <div>
-            <h2 id="name-h" className="t-h1">
+            <h2 id="name-h" className="t-stand">
               The name
             </h2>
             <p className="t-lead mt-16 measure">
@@ -45,10 +48,21 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section section--alt" aria-labelledby="indorama-h">
-        <div className="wrap split split--5-7">
+      <section className="floor wall-pad" aria-labelledby="indorama-h">
+        <div className="wrap">
+          <Light
+            img={photos.headOffice}
+            className="wide-light"
+            sizes="(min-width: 1200px) 1200px, 100vw"
+            priority
+          />
+          <p className="plate">
+            <span>Office building, Indonesia unit, Purwakarta</span>
+          </p>
+        </div>
+        <div className="wrap split-light mt-48">
           <div>
-            <h2 id="indorama-h" className="t-h1">
+            <h2 id="indorama-h" className="t-stand">
               Indorama
             </h2>
             <p className="t-lead mt-16 measure">
@@ -72,9 +86,9 @@ export default function AboutPage() {
         </div>
       </section>
 
-      <section className="section" aria-labelledby="news-h">
+      <section className="wall wall-pad" aria-labelledby="news-h">
         <div className="wrap">
-          <h2 id="news-h" className="t-h1">
+          <h2 id="news-h" className="t-stand">
             News and trade fairs
           </h2>
           {newsItems ? (

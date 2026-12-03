@@ -1,6 +1,6 @@
 ---
-name: Veola Concept A "Strand"
-description: Light, precise, diagrammatic site for Veola combed compact cotton yarn, an Indorama product.
+name: Veola Concept A "The stand"
+description: Veola's trade-fair stand as a website; white laminate walls, backlit lightboxes of real Indorama mills, and a Deep Teal counter that asks what you are making.
 colors:
   veola-teal: "#14a8a6"
   veola-teal-deep: "#0b6e6c"
@@ -20,32 +20,44 @@ colors:
 typography:
   hero:
     fontFamily: "Noto Sans Display, Noto Sans, Arial, sans-serif"
+    fontSize: "76px"
+    fontWeight: 300
+    lineHeight: "78px"
+    letterSpacing: "-0.025em"
+  page-title:
+    fontFamily: "Noto Sans Display, Noto Sans, Arial, sans-serif"
     fontSize: "68px"
     fontWeight: 300
     lineHeight: "72px"
-    letterSpacing: "-0.015em"
-  display:
+    letterSpacing: "-0.02em"
+  statement:
     fontFamily: "Noto Sans Display, Noto Sans, Arial, sans-serif"
-    fontSize: "56px"
+    fontSize: "48px"
     fontWeight: 300
-    lineHeight: "64px"
-    letterSpacing: "-0.01em"
-  headline:
+    lineHeight: "54px"
+    letterSpacing: "-0.015em"
+  stand:
     fontFamily: "Noto Sans Display, Noto Sans, Arial, sans-serif"
-    fontSize: "40px"
-    fontWeight: 400
-    lineHeight: "48px"
-    letterSpacing: "-0.005em"
-  title:
-    fontFamily: "Noto Sans Display, Noto Sans, Arial, sans-serif"
-    fontSize: "28px"
+    fontSize: "44px"
     fontWeight: 500
-    lineHeight: "36px"
-  title-small:
+    lineHeight: "50px"
+    letterSpacing: "-0.012em"
+  counter-question:
+    fontFamily: "Noto Sans Display, Noto Sans, Arial, sans-serif"
+    fontSize: "32px"
+    fontWeight: 500
+    lineHeight: "38px"
+    letterSpacing: "-0.01em"
+  sign:
+    fontFamily: "Noto Sans Display, Noto Sans, Arial, sans-serif"
+    fontSize: "24px"
+    fontWeight: 500
+    lineHeight: "30px"
+  title:
     fontFamily: "Noto Sans Display, Noto Sans, Arial, sans-serif"
     fontSize: "20px"
     fontWeight: 500
-    lineHeight: "28px"
+    lineHeight: "26px"
   lead:
     fontFamily: "Noto Sans, Arial, sans-serif"
     fontSize: "19px"
@@ -56,16 +68,16 @@ typography:
     fontSize: "17px"
     fontWeight: 400
     lineHeight: "28px"
-  small:
-    fontFamily: "Noto Sans, Arial, sans-serif"
-    fontSize: "14px"
-    fontWeight: 400
-    lineHeight: "22px"
   label:
     fontFamily: "Noto Sans, Arial, sans-serif"
     fontSize: "15px"
     fontWeight: 600
     lineHeight: "20px"
+  small:
+    fontFamily: "Noto Sans, Arial, sans-serif"
+    fontSize: "14px"
+    fontWeight: 400
+    lineHeight: "22px"
 rounded:
   sm: "2px"
   dot: "50%"
@@ -76,20 +88,33 @@ spacing:
   "32": "32px"
   "40": "40px"
   "48": "48px"
-  "64": "64px"
-  section-mobile: "64px"
-  section-desktop: "96px"
+  "56": "56px"
+  wall-pad-mobile: "64px"
+  wall-pad-desktop: "96px"
   gutter-mobile: "20px"
   gutter-tablet: "32px"
   wrap: "1200px"
 components:
+  counter:
+    backgroundColor: "{colors.veola-teal-deep}"
+    textColor: "{colors.white}"
+    rounded: "{rounded.sm}"
+    padding: "36px 40px 40px"
+  fabric-chip:
+    textColor: "{colors.white}"
+    rounded: "{rounded.sm}"
+    padding: "8px 14px"
+    height: "44px"
+    typography: "{typography.label}"
+  fabric-chip-checked:
+    backgroundColor: "{colors.white}"
+    textColor: "{colors.veola-teal-deep}"
   button-primary:
     backgroundColor: "{colors.veola-teal-deep}"
     textColor: "{colors.white}"
     rounded: "{rounded.sm}"
     padding: "12px 24px"
     height: "48px"
-    typography: "{typography.label}"
   button-primary-hover:
     backgroundColor: "{colors.veola-teal-hover}"
     textColor: "{colors.white}"
@@ -99,23 +124,33 @@ components:
     rounded: "{rounded.sm}"
     padding: "12px 24px"
     height: "48px"
-  button-secondary-hover:
-    backgroundColor: "{colors.veola-teal-tint}"
-    textColor: "{colors.veola-teal-hover}"
   button-inverse:
     backgroundColor: "{colors.white}"
     textColor: "{colors.veola-teal-deep}"
     rounded: "{rounded.sm}"
     padding: "12px 24px"
-  chip-filter:
+    height: "48px"
+  button-inverse-hover:
+    backgroundColor: "{colors.veola-teal-tint}"
+    textColor: "{colors.veola-teal-hover}"
+  spec-card:
+    backgroundColor: "{colors.veola-teal-tint}"
+    textColor: "{colors.ink}"
+    rounded: "{rounded.sm}"
+    padding: "24px 24px 28px"
+  sign-plate:
     backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
     rounded: "{rounded.sm}"
-    padding: "8px 16px"
-    height: "44px"
-  chip-filter-pressed:
+    padding: "12px 18px 14px"
+  empty-lightbox:
+    backgroundColor: "{colors.veola-teal-tint}"
+    textColor: "{colors.ink}"
+    padding: "20px"
+  enquiry-counter:
     backgroundColor: "{colors.veola-teal-deep}"
     textColor: "{colors.white}"
+    padding: "96px 0"
   tag:
     backgroundColor: "{colors.veola-lavender-tint}"
     textColor: "{colors.ink}"
@@ -126,167 +161,165 @@ components:
     backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
     rounded: "{rounded.sm}"
-    padding: "11px 14px"
     height: "48px"
-  notice:
-    backgroundColor: "{colors.veola-cream-tint}"
-    textColor: "{colors.ink}"
-    rounded: "{rounded.sm}"
-    padding: "12px 16px"
-  enquiry-band:
-    backgroundColor: "{colors.veola-teal-deep}"
-    textColor: "{colors.white}"
 ---
 
-# Design System: Veola Concept A "Strand"
+# Design System: Veola Concept A "The stand"
 
 ## Overview
 
-**Creative North Star: "The Strand Under the Loupe"**
+**Creative North Star: "The Stand"**
 
-The site behaves like a clean technical sheet that happens to contain one drawing. The difference between Veola and ordinary ring yarn is visible, so the system shows it once, large: a single strand generated in code crosses the full viewport, grey and hairy on the left, clean Veola teal on the right. Everything else is quiet: white ground, Ink type, thin warm-grey rules, teal dot-and-line diagrams, and typographic lists in place of cards and photos.
+Technical yarn buyers meet suppliers at a trade-fair stand: a white wall, a backlit photograph of the mill, cones on a shelf, unit signs hanging overhead, and someone at the counter asking what you are making. The site is built as that stand. Pages are white laminate walls standing on a Warm Grey 30 floor; real Indorama photography hangs in square-cornered lightboxes with a white mat; the only Deep Teal surfaces are counters, the places where a visitor talks to Veola. The home page opens on the counter question, answered with the yarn that fits.
 
-Density is moderate and editorial. Sections alternate white, Warm Grey 30 and Teal Tint, and each page closes on one Deep Teal enquiry band carrying the white flower symbol and a faint warp/weft pattern. Photography is real mill photography only, held in plain 3:2 or 16:9 frames with no treatment. Missing data is shown honestly as grey bars or "To be confirmed by Indorama" in Slate, never as an invented figure.
+The stand has exactly four depths: floor (Warm Grey 30), wall (White), lightbox (photography) and counter (Deep Teal). Everything else is lettering, lines and labels on those depths: hanging sign plates on 1px Ink wires, Teal Tint spec cards hung from 1px Ink leader lines, a single unbroken Veola Teal line through the six bale-to-cone stations. Each wall carries one subject and leaves the rest empty. Missing data stays honest: "To be confirmed by Indorama" in Slate, a grey bar, or, where a unit has no photography, a designed empty lightbox.
 
-Colour, type families, the 2px corner and logo usage are fixed by the client's brand guidelines; this file records how the build applies them.
+Colour, type families, the 2px corner and logo usage are fixed by the client's brand guidelines; this file records how the stand applies them. It replaces the earlier "Strand" world entirely.
 
 **Key Characteristics:**
-- One bold moment per site (the strand hero); everything else is still and ruled.
-- Information is laid out as rules and rows (spec tables, definition rows, yarn rows), not card grids.
-- Diagrams are drawn in Veola Teal lines and ringed dots; text never sits in Veola Teal.
-- Flat surfaces, no shadows; depth comes from section tone and 1–2px rules.
-- Placeholders are designed elements, not gaps.
+- Four depths only: floor, wall, lightbox, counter. Nothing else gets its own surface.
+- Walls align to one panel module: 1 column on phones, 2 from 600px, 4 from 900px.
+- Photography is always real Indorama photography in a lightbox frame; no photo floats unframed.
+- Deep Teal surfaces are counters: the fabric finder and the enquiry counter at the foot of each page.
+- One authored motion: the counter's answer prints like a label on each pick. Nothing animates on scroll.
 
 ## Colors
 
-A white, Ink and teal palette with warm neutrals; teal is a graphic colour first and a text colour only in its deep form.
+A white stand on a warm grey floor, Ink lettering, and teal that is a graphic colour in its bright form and a voice only in its deep form.
 
 ### Primary
-- **Veola Teal** (`veola-teal`): the brand's graphic colour. Process lines, ringed dots, the active-nav underbar, the 3px rule over each unit column, the underline colour on yarn-row names, diagram strokes, and the clean half of the strand. Never text, never behind text.
-- **Deep Teal** (`veola-teal-deep`): every interactive colour. Primary buttons, links, pressed filter chips, `t-label` sub-headings, the focus ring, and the one Deep Teal enquiry band per page.
-- **Deep Teal Hover** (`veola-teal-hover`): hover state for buttons and links only.
-- **Teal Tint** (`veola-teal-tint`): alternate light section (the bale-to-cone section), secondary-button hover, menu-item hover, text selection.
+- **Veola Teal** (`veola-teal`): the 4px fascia edge on top of the header, the unbroken bale-to-cone line and its 14px station dots, the active-nav underbar, the top rule of the Veola side of a comparison. Lines and edges only; never text, never behind text.
+- **Deep Teal** (`veola-teal-deep`): the counter surface (fabric finder, enquiry counter), primary buttons, every link, station numbers, the focus ring, caret and form accent colour.
+- **Deep Teal Hover** (`veola-teal-hover`): hover for primary buttons and links.
+- **Teal Tint** (`veola-teal-tint`): spec cards (the shelf labels and the unit fact card), the designed empty lightbox, menu hover, text selection on white.
 
 ### Secondary
-- **Veola Violet** (`veola-violet`): accent text at display size only (the "Viola / viola" name definitions on About, 36px and up).
-- **Lavender Tint** (`veola-lavender-tint`): background for tags and file-type badges. Lavender (`veola-lavender`) is defined but decorative.
+- **Veola Violet** (`veola-violet`): display-size accent text only (24px and up).
+- **Lavender Tint** (`veola-lavender-tint`): tags and file-type badges. Lavender itself is decorative.
 
 ### Neutral
-- **Ink** (`ink`): body text, headings, the 2px top rule on range and yarn lists, unit-hero overlay base.
-- **Slate** (`slate`): secondary text, captions, breadcrumbs, input borders, placeholder text ("To be confirmed by Indorama").
-- **Warm Grey** (`warm-grey`): all 1px rules and borders, dashed certificate and empty-state outlines, the grey placeholder bars.
-- **Warm Grey 30** (`warm-grey-30`): alternate sections and the footer.
-- **Cream Tint** (`veola-cream-tint`): notices.
-- **Indorama Blue** (`indorama-blue`): links that leave for Indorama, nothing else.
-- **Error** (`error`): form error borders (2px) and error text.
+- **Ink** (`ink`): lettering and body text; the 1px hanging wires, sign-plate borders and leader lines; the 2px rail the unit signs hang from; the 2px rule that opens a list; the dark ground behind a lightbox image while it loads.
+- **Slate** (`slate`): secondary text, photo plates, breadcrumbs, placeholders.
+- **Warm Grey** (`warm-grey`): 1px panel joints, row rules, the 1px outer edge of every lightbox mat, placeholder bars.
+- **Warm Grey 30** (`warm-grey-30`): the floor, behind alternate walls and under the footer.
+- **White** (`white`): the walls, the lightbox mat, sign plates, and all type on a counter.
+- **Cream Tint** (`veola-cream-tint`): notices. **Indorama Blue** (`indorama-blue`): links that leave for Indorama only. **Error** (`error`): form errors.
 
 ### Named Rules
-**The Teal Never Speaks Rule.** Veola Teal (#14A8A6, 2.9:1 on white) draws lines, dots and the strand; any teal text, button or band uses Deep Teal.
+**The Counter Rule.** A Deep Teal surface means "talk to Veola": the fabric finder and the enquiry counter. Deep Teal also fills primary buttons and colours links, but it is never a decorative section band.
 
-**The One Band Rule.** Each page carries at most one Deep Teal band, and it is the enquiry band at the foot of the content. The white flower symbol and the weave pattern live only there.
+**The Teal Never Speaks Rule.** Veola Teal (2.9:1 on white) draws edges, lines and dots; any teal text or fill a visitor reads from uses Deep Teal.
 
 ## Typography
 
-**Display Font:** Noto Sans Display (Light 300, Regular 400, Medium 500), falling back to Noto Sans, Arial
+**Display Font:** Noto Sans Display (Light 300, Medium 500), falling back to Noto Sans, Arial
 **Body Font:** Noto Sans (400, 600), falling back to Arial
 
-**Character:** One family in two optical cuts. Display Light at large sizes gives the hero and the fabric lists a thin, drawn quality that matches the strand; Noto Sans at 600 carries labels, buttons and spec values.
+**Character:** Display Light is the voice of statements (the claim, page titles, the yarn the counter answers with, the fabric lists on the shelf); Display Medium is stand lettering, the cut-vinyl headings on a wall, the counter question and the unit signs. Noto Sans carries everything a buyer reads closely.
 
 ### Hierarchy
-Sizes step up at 768px and 1200px; frontmatter records the 1200px value.
-- **Hero** (300; 40 / 56 / 68px; tracking -0.015em, balanced): the home H1 only.
-- **Display** (300; 36 / 48 / 56px): page-level statements and name definitions.
-- **Headline** (400; 30 / 36 / 40px): page H1s and section H2s (`t-h1`).
-- **Title** (500; 24 → 28px) and **Title small** (500; 18 → 20px): sub-sections, unit names, process stage names.
-- **Fabric list** (Display 300; 30 / 36 / 40px, line-height 44–56px): the knitting and weaving fabric names, set as large type instead of cards.
-- **Lead** (400; 18 → 19px): intros, max ~62ch.
-- **Body** (400; 16 → 17px, line-height 26 → 28px): running text, measure 68ch.
-- **Small** (400; 14px): captions, legal, breadcrumbs, placeholders.
-- **Label** (600; 14 → 15px, Deep Teal): short sub-headings within side panels and lists ("Knitting", "Spec", "Address"). It is itself the heading, never a tag above another heading.
+Sizes step up at 768px and 1200px; the frontmatter records the 1200px value.
+- **Hero** (Light 300; 44 / 64 / 76px, tracking -0.025em, balanced): the home claim only.
+- **Page title** (Light 300; 38 / 56 / 68px, -0.02em): the H1 of every inner page's head wall.
+- **Statement** (Light 300; 36 → 48px on the shelf, 34 → 48px on the enquiry counter, 30 → 38px for the counter's yarn answer): large set lists and answers.
+- **Stand lettering** (Medium 500; 28 / 36 / 44px, -0.012em): section headings on walls.
+- **Counter question** (Medium 500; 26 → 32px): "What are you making?".
+- **Sign** (Medium 500; 24px): unit country on a hanging sign; the city sits under it in 15px Slate.
+- **Title** (Medium 500; 18–22px): station names, panel headings, spec-card titles.
+- **Lead** (400; 18 → 19px, max 58–62ch), **Body** (400; 16 → 17px, line-height 26 → 28px, measure 68ch), **Small** (400; 14px).
+- **Label** (600; 14 → 15px): fabric chips, buttons, footer column heads, fact labels. A label is itself the heading or control, never a tag above another heading.
 
 ### Named Rules
-**The Sentence Case Rule.** All headings, buttons and labels are sentence case; there is no uppercase or letter-spaced label style in the system.
+**The Two Cuts Rule.** Light for what Veola states, Medium for what the stand is lettered with. Weight 300 is Display only, at 20px and above.
 
-**The Light at Size Rule.** Weight 300 is Noto Sans Display only, at 20px and above (hero, display, strand labels, fabric names); smaller text uses 400–600.
+**The Sentence Case Rule.** All headings, buttons, chips and labels are sentence case; there is no uppercase or letter-spaced label style.
 
 ## Layout
 
-Single-column content in a 1200px wrap with 20px gutters on mobile and 32px from 768px. Spacing follows an 8px scale (8, 16, 24, 32, 40, 48, 64); sections pad 64px on mobile and 96px from 1200px. Header height is 60px, 72px from 1200px, sticky with a 1px Warm Grey bottom rule; desktop nav appears at 1080px.
+Content sits in a 1200px wrap with 20px gutters on phones and 32px from 768px, on an 8px scale. Walls pad 64px top and bottom, 96px from 1200px. The fascia header is 60px (72px from 1200px) plus its 4px teal edge, sticky.
 
-Recurring grids: two columns at 768px (hero body, range, compare panels), `6fr 3fr 3fr` yarn rows at 900px, three unit columns at 768px, a six-step process row at 1024px (a vertical line with dots below that), and a 240px label column in definition rows. On mobile, button rows stack full width, spec tables collapse to label-over-value, and the strand is cropped to its centre (min height 150px, otherwise 18.06vw).
+**The panel module.** Every wall aligns to one module: 1 panel on phones, 2 from 600px, 4 from 900px. Copy and lightbox split 2 + 2 (the hero, split walls, the certificate wall); a heading row runs lettering across 3 panels with its plain link in the 4th; a unit page puts the sign and fact card in panel 1 and the lightbox across 2–4. Panel joints are 1px Warm Grey lines set 12px out in the gutter so they never touch text, and an inner joint appears only where two panels meet (the hero copy and its lightbox).
 
-Units always read west to east: Turkey, Uzbekistan, Indonesia.
+The home hero lightbox bleeds to the right viewport edge from 900px; the counter spans the full wrap and lifts over the lightbox foot (-24px phones, -56px from 900px). The six stations run in one row from 900px and as a vertical line on phones. Unit signs sit three across from 900px, always west to east: Turkey, Uzbekistan, Indonesia. On phones button rows go full width and the counter's primary action fills its width under 560px.
+
+### Named Rules
+**The One Subject Rule.** Each wall carries one subject and no panel carries more than two short blocks of copy; the rest of the wall stays empty on purpose.
 
 ## Elevation & Depth
 
-Flat. There are no box-shadows anywhere in the build. Depth is carried by section tone (White, Warm Grey 30, Teal Tint, one Deep Teal band) and by rules: 1px Warm Grey between rows, 2px Ink to open a list, 3px Veola Teal over a unit. The only overlay is the Ink scrim on unit-page photo heroes, there for white-text legibility.
+No floating surfaces and no drop shadows. Depth is the stand's four planes: floor, wall, lightbox, counter. The one depth device is the lightbox frame, drawn with box-shadow rings because a mat must not change layout: a 6px White mat and a 1px Warm Grey outer edge (`0 0 0 6px #fff, 0 0 0 7px #dddad3`), plus an inner backlight (`inset 0 0 0 1px rgb(255 255 255 / .22), inset 0 0 48px rgb(255 255 255 / .06)`). Small station photographs take a 1px Warm Grey hairline only. The counter overlaps the hero lightbox by negative margin, not by shadow.
 
 ### Named Rules
-**The Ruled, Not Raised Rule.** Group content with rules and tone, never with shadows or floating cards.
+**The Four Depths Rule.** Floor, wall, lightbox, counter. A new element joins one of those planes or is a line on it; it never gets a fifth surface.
 
 ## Shapes
 
-Square-ish: every box, button, input, chip, tag, notice and menu uses a 2px radius (`rounded.sm`). The only round shapes are the ringed process dots (14px, 3px teal border, 50%) and the rounded ends of the strand core. Placeholders are dashed 1px Warm Grey outlines (certificate slots, empty states) or flat Warm Grey bars 12px tall. Photos are cropped to fixed ratios (3:2, 1:1, 16:9) with no radius or frame.
+Every box, button, chip, card, plate, input and counter has a 2px corner (`rounded.sm`). Lightboxes are square-cornered. The only round shapes are the 14px station dots (white, 2px Veola Teal ring) and the 9px leader-line terminals (white, 1px Ink ring). Lines are the second shape language: 1px Ink wires and leaders, 1px Warm Grey joints and row rules, 2px Ink rails that open a list or hang the signs, 2px Veola Teal for the process line. Photographs crop to fixed ratios: 4:3 (hero on phones, signs, shelf on phones), 21:9 (shelf), 21:8 (wide lightbox under a page head), 3:2, 16:9 (unit), 4:5 and 1:1 (stations).
 
 ## Components
 
-### Buttons
-Plain, firm, text-only.
-- **Shape:** 2px corners, min height 48px (44px for small and header buttons), 1.5px border.
-- **Primary:** Deep Teal fill, white Noto Sans 600 16px, padding 12px 24px.
-- **Secondary:** white fill, Deep Teal text and border.
-- **Inverse:** white fill, Deep Teal text, used only on the Deep Teal band.
-- **Hover / Focus:** fills shift to Deep Teal Hover or Teal Tint over 150ms; focus is a 2px Deep Teal outline at 2px offset (white on dark).
-- **Disabled:** Warm Grey 30 fill, Slate text.
-- No icons or arrows in buttons.
+### Counter (signature)
+Where the visitor talks to Veola. Deep Teal, 2px corners, white type, padding 28/20/32px on phones and 36/40/40px from 900px. Left: the question in Display Medium, a hint at 86% white, and a radio group of six fabrics in two labelled groups ("Knitting, waxed" / "Weaving, unwaxed"). Right, divided by a 1px line at 35% white: the matching yarn in Display Light, its one-line description, where it is spun, and "Request a sample" (inverse button, linking to a pre-filled enquiry) beside a plain white "See the yarn" link. On each pick the answer prints once: a 320ms top-down clip-path wipe with a 6px drop, `cubic-bezier(0.16, 1, 0.3, 1)`; instant under reduced motion.
 
-### Links
-Underlined Deep Teal text, 1.5px underline at 4px offset, hover to Deep Teal Hover. Standalone "text links" are weight 600 with 10px vertical padding for tap area. Yarn names in lists are Ink with a 2px Veola Teal underline.
+### Fabric chips
+44px tall, 1px border at 55% white, 600 15px white, 2px corners. Hover lifts to a white border and 8% white fill; checked is solid White with Deep Teal text; focus is a 2px white outline at 2px offset.
 
-### Chips and tags
-- **Filter chips:** white, 1px Warm Grey border, 44px tall; hover borders in Deep Teal; pressed (`aria-pressed`) fills Deep Teal with white text.
-- **Tags and file-type badges:** Lavender Tint fill, Ink 14px 600, 2px corners, not interactive.
+### Lightbox
+Real Indorama photography, `object-fit: cover`, square corners, White mat and Warm Grey edge, Ink ground while loading. A plate under it (14px Slate) names what and where: "Cones at the Indonesia unit, Purwakarta".
 
-### Inputs / Fields
-- **Style:** white, 1px Slate border, 2px corners, 48px tall, 16px text; labels above in 15px 600 Ink; hints in 14px Slate.
-- **Hover:** border to Ink. **Focus:** global 2px Deep Teal outline.
-- **Error:** 2px Error border, 14px 600 Error message with an inline icon; a bordered summary at the top of the form.
-- Selects use a drawn Ink chevron; enquiry type is a segmented radio group.
+### Empty lightbox
+For a unit with no photography yet (currently Turkey): a Teal Tint panel with the warp/weft pattern tile at 48px and a 1px Warm Grey border, carrying a small white note, "Photography of the Turkey unit to be supplied by Indorama". It takes the same ratio as the lightbox it stands in for.
 
-### Rows and tables
-The system's "cards". Spec tables (Slate label, Ink 600 value, 1px rules), definition rows, rule lists, yarn rows and resource rows all open with a rule and separate with 1px Warm Grey lines. Downloads are the one bordered box: 1px Warm Grey, 2px corners, white.
+### Spec card
+A Teal Tint label, 2px corners, 24px padding. On the home shelf each card hangs from a 1px Ink leader line, 142px tall, ending in a 9px ringed terminal inside the photograph; on phones only the first card keeps its leader. On unit pages the fact card uses the same tint with ruled facts (14px 600 Slate label, Ink value, 1px Warm Grey rule).
+
+### Hanging sign
+A white plate with a 1px Ink border and 2px corners, hung by two 32px Ink wires from a 2px Ink rail; country in Display Medium 24px, city in 15px Slate; the unit's lightbox below it and a plain "Visit the … unit" link.
+
+### Stations (bale to cone)
+Six stations on one 2px Veola Teal line that never wraps: horizontal from 900px with dots on the line, vertical on phones with 104px square photos beside the text. Each station has a real photograph, a Deep Teal two-digit number, a Display Medium name and one sentence.
+
+### Buttons and links
+- **Primary:** Deep Teal fill, white 600 16px, 12px 24px, 48px tall (44px small and in the header); hover Deep Teal Hover.
+- **Secondary:** White with a 1.5px Deep Teal border. **Inverse:** White with Deep Teal text, on counters only; hover Teal Tint.
+- **Links:** Deep Teal, underlined 1.5px at 4px offset; standalone links are 600 with a 44px tap area. On a counter links are white, hover Teal Tint.
+- Focus is a 2px Deep Teal outline at 2px offset everywhere, white on Deep Teal.
+
+### Enquiry counter
+The foot of every page: a full-width Deep Teal counter, 64px (96px from 1200px) padding, a Display Light statement ("Send us your fabric spec. We'll tell you which Veola fits."), an inverse button, and the white Veola symbol at 160px (260px from 900px).
 
 ### Navigation
-White sticky header, standalone full-colour logo at 120px (140px desktop). Desktop links are Ink 15px, hover Deep Teal; the current page is Deep Teal with a 2px Veola Teal underbar. Dropdowns are flat white panels with a 1px border. Mobile menu is a full-screen white sheet with Display 22px links on 56px rows. Footer is Warm Grey 30 with the endorsed lock-up at 240px and a discreet concept label.
+The fascia: a white sticky header with a 4px Veola Teal top edge, a 1px Warm Grey bottom rule, the standalone full-colour logo at 120px (140px from 1200px) and a small primary "Enquire" button. Desktop links (from 1080px) are 15px Ink, hover Deep Teal; the current page is Deep Teal with a 2px Veola Teal underbar. Mobile is a full-screen white sheet with Display 22px links on 56px rows. The footer sits on the floor with the endorsed lock-up at 240px and a discreet concept label.
 
-### Process line (dot and line)
-A 2px Veola Teal line joining 14px white dots ringed in 3px Veola Teal; stage name in Display 500, description in Slate. Vertical on mobile, a six-column row from 1024px. On Teal Tint sections the dot fill matches the tint.
+### Inputs, tags, notices, placeholders
+Inputs are white, 1px Slate border, 2px corners, 48px tall, 16px text. Tags are Lavender Tint, Ink 14px 600. Notices are Cream Tint with a 1px Warm Grey border. Placeholders are "To be confirmed by Indorama" in 14px Slate or a 12px Warm Grey bar.
 
-### Placeholder
-"To be confirmed by Indorama" in 14px Slate, or a 12px Warm Grey bar of variable width, or a dashed slot. Used wherever a figure, certificate or contact is missing.
+### Lightbox photography (provenance)
+Only real Indorama photography from the client's SharePoint, served from `public/images/stand/`:
+- **Indonesia** (PT Indo-Rama Synthetics, Purwakarta): the "JPEG Edited" set (spindles, ring frames, carding, combing, drawframes, sliver, winding, cones, quality laboratory, head office, gate) and the 2023 drone set (aerial plant and site sign).
+- **Uzbekistan** (Indorama Kokand Textile): stills from the IKT film (cotton field, cotton modules, blowroom, ring hall, plant aerial, entrance), framed to avoid burned-in subtitles and on-screen figures.
+- **Turkey** (Indorama İplik, Çorlu): none supplied; it shows the designed empty lightbox.
 
-### Enquiry band
-Deep Teal section with the weave pattern at 26% opacity, a Display 400 headline (30 / 40 / 44px) in white, an inverse button, and the white flower symbol (72px mobile, 260px desktop).
-
-### Strand (signature)
-A deterministic SVG generated in `lib/strand.ts`: a flat rounded core with white twist hairlines and fine hairs rooted at its edge. The hero runs the core from grey through Veola Teal to Deep Teal, with fuzz falling to zero past the midpoint. Hair and core greys (#8A8C8C, #9FA1A1) are drawing values inside the strand only, not palette tokens. On first load three fibre layers settle once (1000–1060ms, staggered up to 140ms, ease-out `cubic-bezier(0.16, 1, 0.3, 1)`), then stay still; no motion under `prefers-reduced-motion`. The same generator draws the magnified ring/compact comparison on Why Veola and the strand coming loose on the 404 page.
+The earlier certificate-wall photograph was removed on purpose: its legible certificate names are not confirmed facts. The certificate wall now shows the quality laboratory beside a list of placeholders.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** use Deep Teal (#0B6E6C) for every link, button and teal text; keep Veola Teal (#14A8A6) for lines, dots and the strand.
-- **Do** close each page with the single Deep Teal enquiry band, using the white symbol and the inverse button.
-- **Do** lay out lists as ruled rows: a 2px Ink rule to open, 1px Warm Grey rules between.
-- **Do** keep every corner at 2px and every surface flat.
+- **Do** keep to the four depths: Warm Grey 30 floor, White wall, framed lightbox, Deep Teal counter.
+- **Do** align every wall to the panel module (1 / 2 / 4) and show a panel joint only where two panels meet.
+- **Do** frame every photograph as a lightbox (6px White mat, 1px Warm Grey edge, square corners) with a Slate plate naming what and where.
+- **Do** show a unit with no photography as the designed empty lightbox, never a substitute photo from another unit.
+- **Do** hang labels from 1px Ink lines: spec cards on leader lines, unit signs on two wires from a 2px Ink rail.
+- **Do** keep the six stations on one unbroken Veola Teal line.
+- **Do** order the units west to east: Turkey, Uzbekistan, Indonesia.
+- **Do** use the standalone logo on the white fascia and the endorsed lock-up in the footer; white logo and symbol only on Deep Teal.
 - **Do** show missing figures as "To be confirmed by Indorama" or a grey bar.
-- **Do** order the three units west to east: Turkey, Uzbekistan, Indonesia.
-- **Do** use the standalone logo in the header and the endorsed lock-up in the footer.
 
 ### Don't:
+- **Don't** use Deep Teal as a decorative band or section background; a Deep Teal surface is a counter.
 - **Don't** put Veola Teal behind or as text, and don't place the full-colour logo on teal.
-- **Don't** add box-shadows, gradient blobs or floating card grids.
-- **Don't** add uppercase or letter-spaced eyebrow labels above headings.
-- **Don't** put arrows or icons in buttons or links.
-- **Don't** animate anything beyond the strand's one-time settle; no scroll-triggered fades.
-- **Don't** use any font outside Noto Sans Display and Noto Sans.
-- **Don't** use Violet for text smaller than 24px.
+- **Don't** add drop shadows, floating cards, gradients or a fifth surface colour.
+- **Don't** use stock, AI-generated or posed photography, or a photograph whose visible text states an unconfirmed fact.
+- **Don't** animate anything except the counter's label print; nothing moves on scroll.
+- **Don't** add uppercase or letter-spaced eyebrow labels, or arrows and icons in buttons and links.
+- **Don't** use any font outside Noto Sans Display and Noto Sans, or Display Light below 20px.

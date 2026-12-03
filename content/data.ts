@@ -14,7 +14,7 @@ export type ImageRef = {
   alt: string;
   width: number;
   height: number;
-  /** true while the photo is a placeholder from the Indonesia library */
+  /** true while the photo is a placeholder (not the unit's own photography) */
   placeholder?: boolean;
 };
 
@@ -36,31 +36,39 @@ export const site = {
 };
 
 export const photos = {
-  ringFrames: {
-    src: "/images/ring_frames.jpg",
-    alt: "Rows of ring spinning frames with yarn bobbins in an Indorama spinning hall",
-    width: 606,
-    height: 404,
-    placeholder: true,
-  },
-  millAisle: {
-    src: "/images/mill_aisle.jpg",
-    alt: "A long aisle between spinning frames in an Indorama mill",
-    width: 588,
-    height: 390,
-    placeholder: true,
-  },
-  cottonBales: {
-    src: "/images/cotton_bales.jpg",
-    alt: "Opened cotton bales laid out in front of blowroom machinery",
-    width: 676,
-    height: 449,
-    placeholder: true,
-  },
+  // Indonesia unit: PT Indo-Rama Synthetics, Purwakarta (client SharePoint, "JPEG Edited" and 2023 drone sets)
+  spindles: { src: "/images/stand/spindles-close.jpg", width: 2000, height: 1335, alt: "Close-up of ring spinning spindles, each drawing a single cotton yarn" },
+  draftingArms: { src: "/images/stand/drafting-arms.jpg", width: 2000, height: 1335, alt: "Drafting arms along a spinning frame, with roving fed in from above" },
+  ringFrames: { src: "/images/stand/ring-frames.jpg", width: 2400, height: 1602, alt: "A ring spinning frame with full bobbins along its length" },
+  ringFramesRow: { src: "/images/stand/ring-frames-row.jpg", width: 2400, height: 1602, alt: "A long row of ring spinning frames in a bright spinning hall" },
+  ringFramesFront: { src: "/images/stand/ring-frames-front.jpg", width: 2000, height: 1335, alt: "The front of a ring spinning frame, bobbins above and spindles below" },
+  millAisle: { src: "/images/stand/mill-aisle.jpg", width: 2560, height: 1709, alt: "A long aisle between spinning frames, roving bobbins overhead" },
+  carding: { src: "/images/stand/carding.jpg", width: 2000, height: 1335, alt: "Carding machines in a row, each coiling sliver into a can" },
+  combing: { src: "/images/stand/combing.jpg", width: 2000, height: 1335, alt: "A line of combing machines loaded with laps of cotton" },
+  drawframe: { src: "/images/stand/drawframe.jpg", width: 2000, height: 1335, alt: "Drawframes feeding cotton sliver down into orange cans" },
+  sliverCans: { src: "/images/stand/sliver-cans.jpg", width: 2000, height: 1335, alt: "Rows of orange cans filled with coiled cotton sliver" },
+  sliverClose: { src: "/images/stand/sliver-close.jpg", width: 2000, height: 1335, alt: "Coils of cotton sliver in cans, close up" },
+  winders: { src: "/images/stand/winders.jpg", width: 2000, height: 1335, alt: "Automatic winding machines in a clean, bright hall" },
+  windingHall: { src: "/images/stand/winding-hall.jpg", width: 2400, height: 1602, alt: "A winding hall, with rows of yarn packages on the ceiling conveyor" },
+  windingLine: { src: "/images/stand/winding-line.jpg", width: 2000, height: 1335, alt: "Winding machines with finished cones stacked on pallets in front" },
+  conesStack: { src: "/images/stand/cones-stack.jpg", width: 2400, height: 1602, alt: "Cotton yarn cones packed close together" },
+  conesRows: { src: "/images/stand/cones-rows.jpg", width: 1600, height: 2397, alt: "Rows of cotton yarn cones seen from above" },
+  labTester: { src: "/images/stand/lab-tester.jpg", width: 2000, height: 1335, alt: "A yarn testing instrument and its computer in the quality laboratory" },
+  labTensile: { src: "/images/stand/lab-tensile.jpg", width: 1400, height: 2097, alt: "A yarn strength testing instrument in the quality laboratory" },
+  headOffice: { src: "/images/stand/head-office.jpg", width: 2000, height: 1335, alt: "The office building at the plant, flags flying in front" },
+  aerialPlant: { src: "/images/stand/aerial-plant.jpg", width: 2560, height: 1707, alt: "Aerial view of the spinning plant: long mill roofs among trees" },
+  aerialSign: { src: "/images/stand/aerial-sign.jpg", width: 2000, height: 1333, alt: "The PT Indo-Rama Synthetics Spun Yarns Division sign on a mill building" },
+  aerialWide: { src: "/images/stand/aerial-wide.jpg", width: 2400, height: 1600, alt: "Aerial view of the mill buildings with fields beyond" },
+  gate: { src: "/images/stand/gate.jpg", width: 2000, height: 1335, alt: "The entrance monument at the plant gate" },
+  plantFront: { src: "/images/stand/plant-front.jpg", width: 2000, height: 1335, alt: "A plant building front with palm trees under a clear sky" },
+  // Uzbekistan unit: Indorama Kokand Textile (stills from the IKT film, client SharePoint)
+  iktField: { src: "/images/stand/ikt-field.jpg", width: 1920, height: 900, alt: "A cotton field ready for harvest, the bolls open on the plants" },
+  iktBales: { src: "/images/stand/ikt-bales.jpg", width: 1920, height: 900, alt: "Rows of harvested cotton modules wrapped in yellow, at dusk" },
+  iktAerial: { src: "/images/stand/ikt-aerial.jpg", width: 1920, height: 1080, alt: "Aerial view of the Indorama Kokand Textile plant and the town around it" },
+  iktBlowroom: { src: "/images/stand/ikt-blowroom.jpg", width: 1920, height: 1080, alt: "Opened raw cotton laid out in front of a blowroom line" },
+  iktRingHall: { src: "/images/stand/ikt-ring-hall.jpg", width: 1920, height: 1080, alt: "Looking up along the ring spinning frames in a spinning hall" },
+  iktEntrance: { src: "/images/stand/ikt-entrance.jpg", width: 1920, height: 1080, alt: "Trucks at the loading entrance of the Indorama Kokand Textile plant" },
 } satisfies Record<string, ImageRef>;
-
-/** Concept B hero video. Set to "/media/hero.mp4" once footage is supplied in images/source/. */
-export const heroVideo: Maybe<string> = null;
 
 export const nav = [
   {
@@ -153,7 +161,8 @@ export type Unit = {
   entity: string;
   /** degrees east, used only to place units west to east */
   longitude: number;
-  photo: ImageRef;
+  /** null until the unit supplies its own photography; never borrow another unit’s */
+  photo: Maybe<ImageRef>;
   gallery: ImageRef[];
   facts: {
     established: Maybe<string>;
@@ -175,7 +184,6 @@ export type Unit = {
   mapQuery: string;
 };
 
-const sharedGallery = [photos.ringFrames, photos.cottonBales, photos.millAisle];
 
 export const units: Unit[] = [
   {
@@ -185,8 +193,8 @@ export const units: Unit[] = [
     cityShort: "Çorlu",
     entity: "Indorama İplik",
     longitude: 27.8,
-    photo: photos.ringFrames,
-    gallery: sharedGallery,
+    photo: null,
+    gallery: [],
     facts: { established: null, spindles: null, capacity: null, products: null },
     milestones: [],
     processes: null,
@@ -203,8 +211,13 @@ export const units: Unit[] = [
     cityShort: "Kokand",
     entity: "Indorama Kokand Textile",
     longitude: 70.9,
-    photo: photos.cottonBales,
-    gallery: sharedGallery,
+    photo: photos.iktAerial,
+    gallery: [
+      photos.iktAerial,
+      photos.iktRingHall,
+      photos.iktBlowroom,
+      photos.iktEntrance,
+    ],
     facts: { established: null, spindles: null, capacity: null, products: "Cotton yarn" },
     milestones: [],
     processes: null,
@@ -224,8 +237,20 @@ export const units: Unit[] = [
     cityShort: "Purwakarta",
     entity: "PT Indo-Rama Synthetics Tbk",
     longitude: 107.4,
-    photo: photos.millAisle,
-    gallery: sharedGallery,
+    photo: photos.aerialPlant,
+    gallery: [
+      photos.aerialPlant,
+      photos.aerialSign,
+      photos.millAisle,
+      photos.carding,
+      photos.combing,
+      photos.drawframe,
+      photos.ringFramesRow,
+      photos.spindles,
+      photos.winders,
+      photos.conesStack,
+      photos.labTester,
+    ],
     facts: {
       established: null,
       spindles: null,
@@ -300,6 +325,8 @@ export type Yarn = {
     size: Maybe<string>;
   }[];
   photo: ImageRef;
+  /** Where the photograph was taken, shown under it. */
+  photoPlate: string;
   metaDescription: string;
 };
 
@@ -329,7 +356,8 @@ export const yarns: Yarn[] = [
       { title: "Spec sheet", kind: "Spec sheet", href: null, date: null, size: null },
       { title: "Certificate", kind: "Certificate", href: null, date: null, size: null },
     ],
-    photo: photos.ringFrames,
+    photo: photos.conesStack,
+    photoPlate: "Cones at the Indonesia unit, Purwakarta",
     metaDescription:
       "Veola Combed Compact for knitting: 100% cotton, combed and compact ring-spun, waxed for circular knitting. Request a quote or sample.",
   },
@@ -358,7 +386,8 @@ export const yarns: Yarn[] = [
       { title: "Spec sheet", kind: "Spec sheet", href: null, date: null, size: null },
       { title: "Certificate", kind: "Certificate", href: null, date: null, size: null },
     ],
-    photo: photos.millAisle,
+    photo: photos.windingLine,
+    photoPlate: "Winding line, Indonesia unit, Purwakarta",
     metaDescription:
       "Veola Combed Compact for weaving: 100% cotton, combed and compact ring-spun, unwaxed for poplin, chambray and oxford. Request a quote or sample.",
   },

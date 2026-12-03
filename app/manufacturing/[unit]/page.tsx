@@ -1,9 +1,9 @@
 import type { Metadata } from "next";
-import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Gallery from "@/components/Gallery";
-import { Tbc, Value } from "@/components/ui";
+import { EmptyLight, Light } from "@/components/Stand";
+import { Breadcrumb, EnquiryBand, Tbc, Value } from "@/components/ui";
 import { unitBySlug, units } from "@/content/data";
 
 // Every param is prerendered from content/data.ts; navigation may block on the shell.
@@ -29,72 +29,75 @@ export default async function UnitPage({ params }: PageProps<"/manufacturing/[un
   const u = unitBySlug(unit);
   if (!u) notFound();
   const others = units.filter((o) => o.slug !== u.slug);
+  // The lead photograph is already on the wall above; the gallery shows the rest.
+  const gallery = u.gallery.filter((g) => g.src !== u.photo?.src);
   const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(u.mapQuery)}`;
 
   return (
     <>
-      <section className="unit-hero on-dark" aria-labelledby="unit-title">
-        <Image
-          className="unit-hero__img"
-          src={u.photo.src}
-          alt={u.photo.alt}
-          fill
-          sizes="100vw"
-          priority
+      <div className="wall wall--joints">
+        <Breadcrumb
+          items={[{ label: "Manufacturing", href: "/manufacturing" }, { label: u.country }]}
         />
-        <div className="wrap unit-hero__text">
-          <nav className="unit-hero__crumb" aria-label="Breadcrumb">
-            <ol>
-              <li>
-                <Link href="/manufacturing">Manufacturing</Link>
-              </li>
-              <li aria-current="page">{u.country}</li>
-            </ol>
-          </nav>
-          <h1 id="unit-title" className="t-display">
-            {u.city}
-          </h1>
-          <p className="unit-hero__entity">{u.entity}</p>
+        <div className="wrap wall-pad" style={{ paddingTop: 24 }}>
+          <div className="unit-top">
+            <div className="unit-top__sign">
+              <div className="sign__plate">
+                <h1 id="unit-title">{u.country}</h1>
+                <p className="sign__city">{u.city}</p>
+              </div>
+              <p className="mt-16">{u.entity}</p>
+            </div>
+            {u.photo ? (
+              <Light
+                img={u.photo}
+                className="unit-top__photo"
+                sizes="(min-width: 1200px) 900px, (min-width: 900px) 75vw, 100vw"
+                priority
+              />
+            ) : (
+              <EmptyLight className="unit-top__photo" country={u.country} />
+            )}
+            <section className="unit-top__facts spec-card" aria-labelledby="facts-title">
+              <h2 id="facts-title" className="spec-card__title">
+                Facts about this unit
+              </h2>
+              <dl className="facts">
+                <div>
+                  <dt>Established</dt>
+                  <dd><Value v={u.facts.established} /></dd>
+                </div>
+                <div>
+                  <dt>Spindles</dt>
+                  <dd><Value v={u.facts.spindles} /></dd>
+                </div>
+                <div>
+                  <dt>Capacity (MT/year)</dt>
+                  <dd><Value v={u.facts.capacity} /></dd>
+                </div>
+                <div>
+                  <dt>Products</dt>
+                  <dd><Value v={u.facts.products} /></dd>
+                </div>
+              </dl>
+              {u.milestones.length ? (
+                <ul className="milestones">
+                  {u.milestones.map((m) => (
+                    <li key={m.year}>
+                      <span className="milestones__year">{m.year}</span> {m.text}
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
+            </section>
+          </div>
         </div>
-      </section>
-
-      <div className="wrap">
-        <dl className="facts">
-          <div>
-            <dt>Established</dt>
-            <dd><Value v={u.facts.established} bar width={96} /></dd>
-          </div>
-          <div>
-            <dt>Spindles</dt>
-            <dd><Value v={u.facts.spindles} bar width={120} /></dd>
-          </div>
-          <div>
-            <dt>Capacity (MT/year)</dt>
-            <dd><Value v={u.facts.capacity} bar width={120} /></dd>
-          </div>
-          <div>
-            <dt>Products</dt>
-            <dd><Value v={u.facts.products} bar width={150} /></dd>
-          </div>
-        </dl>
-        {u.milestones.length ? (
-          <ul className="milestones">
-            {u.milestones.map((m) => (
-              <li key={m.year}>
-                <span className="milestones__year">{m.year}</span> {m.text}
-              </li>
-            ))}
-          </ul>
-        ) : null}
-        <p className="t-small t-slate mt-16">
-          Figures appear here once approved and dated by Indorama. Grey bars mark figures to come.
-        </p>
       </div>
 
-      <section className="section" aria-labelledby="roof-title">
-        <div className="wrap split split--5-7">
+      <section className="wall-pad" aria-labelledby="roof-title">
+        <div className="wrap split-light">
           <div>
-            <h2 id="roof-title" className="t-h1">
+            <h2 id="roof-title" className="t-stand">
               From bale to cone under one roof
             </h2>
             {u.description ? (
@@ -137,15 +140,23 @@ export default async function UnitPage({ params }: PageProps<"/manufacturing/[un
           </div>
           <div>
             <h2 className="sr-only">Gallery</h2>
-            <Gallery images={u.gallery} />
-            <p className="t-small t-slate mt-16">
-              Placeholder photographs from the Indonesia library. Each unit will show its own.
-            </p>
+            {gallery.length ? (
+              <>
+                <Gallery images={gallery} />
+                <p className="t-small t-slate mt-16">
+                  Photographs from the {u.country} unit.
+                </p>
+              </>
+            ) : (
+              <p className="t-slate">
+                <Tbc label="Gallery of this unit to be supplied by Indorama" />
+              </p>
+            )}
           </div>
         </div>
       </section>
 
-      <section className="section section--alt" aria-label="Certificates, address and contact">
+      <section className="floor wall-pad" aria-label="Certificates, address and contact">
         <div className="wrap unit-contact">
           <div>
             <h2 className="t-label">Certificates at this unit</h2>
@@ -210,6 +221,7 @@ export default async function UnitPage({ params }: PageProps<"/manufacturing/[un
           ))}
         </ul>
       </nav>
+      <EnquiryBand />
     </>
   );
 }

@@ -13,11 +13,13 @@ export const metadata: Metadata = {
 export default function YarnsPage() {
   return (
     <>
-      <Breadcrumb items={[{ label: "Yarns" }]} />
-      <PageHead
-        title="Veola yarns"
-        intro="Combed compact cotton, spun for knitting and weaving. Filter by end use or by the unit that makes it."
-      />
+      <div className="wall wall--joints">
+        <Breadcrumb items={[{ label: "Yarns" }]} />
+        <PageHead
+          title="Veola yarns"
+          intro="Combed compact cotton, spun for knitting and weaving. Filter by end use or by the unit that makes it."
+        />
+      </div>
       <section className="wrap" style={{ paddingBottom: "var(--section-pad)" }} aria-label="Yarn list">
         <Suspense fallback={<YarnListView filters={{ use: "all", unit: "all" }} />}>
           <YarnList />
