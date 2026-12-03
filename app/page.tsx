@@ -4,7 +4,7 @@ import Finder from "@/components/Finder";
 import RunningHead from "@/components/RunningHead";
 import YarnMacro from "@/components/YarnMacro";
 import { ChapterHead, NoteList, NoteMark, Plate, type Note } from "@/components/Report";
-import { Contents, ProcessTable, UnitsGrid, westToEast } from "@/components/Chapters";
+import { ProcessTable, UnitsGrid, westToEast } from "@/components/Chapters";
 import { EnquiryBand, Tbc } from "@/components/ui";
 import { photos, site } from "@/content/data";
 
@@ -14,33 +14,20 @@ export const metadata: Metadata = {
   alternates: { canonical: "/" },
 };
 
+/* the cover's two claims, each with its note; a note opens under the lead when its marker is pressed */
 const coverNotes: Note[] = [
   {
     n: 1,
-    text: "Fibres are condensed before twist, so they are bound into the core.",
-    href: "/why-veola",
-    source: "Why compact yarn runs better",
-  },
-  {
-    n: 2,
     text: "Optical and ultrasonic contamination detection in the blowroom, before carding.",
     href: "/quality-traceability#contamination",
     source: "Contamination control",
   },
   {
-    n: 3,
+    n: 2,
     text: "Raw cotton origin is documented for the lot.",
     href: "/quality-traceability#origin",
     source: "Cotton origin",
   },
-];
-
-const contents = [
-  { href: "#fig-2", label: "The same cotton, two yarns" },
-  { href: "#process", label: "From bale to cone" },
-  { href: "#finder", label: "Made for what you make" },
-  { href: "#units", label: "Three units" },
-  { href: "#certificates", label: "Certificates" },
 ];
 
 export default function Home() {
@@ -48,23 +35,28 @@ export default function Home() {
     <>
       <RunningHead title="Veola, combed compact cotton yarn. An Indorama product." />
 
-      {/* The cover: one claim, its notes, and the first plate */}
-      <section className="cover ns" aria-labelledby="cover-title" data-chapter="Cotton yarn, without the fuzz">
+      {/* The cover: one claim, its proof on request, and the first plate.
+          The running head stays quiet here: the headline is the chapter. */}
+      <section className="cover ns" aria-labelledby="cover-title" data-chapter="">
         <div className="cover__grid">
           <div className="cover__copy">
             <h1 id="cover-title" className="t-cover">
               <span className="cover__line">Cotton yarn,</span>{" "}
-              <span className="cover__line">
-                without the fuzz.
-                <NoteMark n={1} />
-              </span>
+              <span className="cover__line">without the fuzz.</span>
             </h1>
             <p className="t-lead cover__lead">
-              Veola is combed, compact-spun cotton from contamination-controlled
-              <NoteMark n={2} />, traceable fibre
-              <NoteMark n={3} />. Fewer loose fibres means fewer breaks on the machine and a
-              cleaner fabric.
+              Veola is combed, compact-spun cotton from{" "}
+              <span className="keep">
+                contamination-controlled
+                <NoteMark n={1} />,
+              </span>{" "}
+              <span className="keep">
+                traceable fibre
+                <NoteMark n={2} />.
+              </span>{" "}
+              Fewer loose fibres means fewer breaks on the machine and a cleaner fabric.
             </p>
+            <NoteList notes={coverNotes} className="cover__notes" label="Notes to the cover" />
             <div className="btn-row btn-row--stack cover__actions">
               <Link href="/enquire?type=Sample" className="btn btn--primary">
                 Request a sample
@@ -73,23 +65,16 @@ export default function Home() {
                 Find the yarn for your fabric
               </a>
             </div>
-            <p className="cover__small">
-              An Indorama product. Spun in Indonesia, Uzbekistan and Turkey.
-            </p>
           </div>
-
-          <NoteList notes={coverNotes} className="cover__notes" label="Notes to the cover" />
 
           <Plate
             fig={1}
             img={photos.spindles}
             caption="Spinning frame, Indonesia unit, Purwakarta."
             className="cover__plate"
-            sizes="(min-width: 1100px) 34vw, (min-width: 768px) 45vw, 100vw"
+            sizes="(min-width: 1100px) 40vw, (min-width: 768px) 45vw, 100vw"
             priority
           />
-
-          <Contents items={contents} className="cover__contents" />
         </div>
       </section>
 
