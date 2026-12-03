@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import EnquiryForm from "@/components/EnquiryForm";
+import RequestSummary from "@/components/RequestSummary";
+import RunningHead from "@/components/RunningHead";
 import { Breadcrumb, PageHead, Tbc } from "@/components/ui";
 import { regionalContacts, units } from "@/content/data";
 
@@ -26,14 +28,13 @@ async function PostError({ searchParams }: { searchParams: PageProps<"/enquire">
 export default function EnquirePage({ searchParams }: PageProps<"/enquire">) {
   return (
     <>
-      <div className="wall wall--joints">
-        <Breadcrumb items={[{ label: "Enquire" }]} />
-        <PageHead
-          title="Talk to our yarn team"
-          intro="Quotes, samples and technical questions. Tell us what you’re making and we’ll route you to the right unit."
-        />
-      </div>
-      <div className="wrap enquire-layout">
+      <RunningHead title="Talk to our yarn team" />
+      <Breadcrumb items={[{ label: "Enquire" }]} />
+      <PageHead
+        title="Talk to our yarn team"
+        intro="Quotes, samples and technical questions. Tell us what you’re making and we’ll route you to the right unit."
+      />
+      <div className="wrap enquire-layout" data-chapter="Enquiry">
         <section aria-label="Enquiry form" className="enquire-layout__form">
           <Suspense fallback={null}>
             <PostError searchParams={searchParams} />
@@ -41,6 +42,7 @@ export default function EnquirePage({ searchParams }: PageProps<"/enquire">) {
           <EnquiryForm />
         </section>
         <aside className="enquire-layout__aside">
+          <RequestSummary />
           <section id="regional-contacts" aria-labelledby="regions-h">
             <h2 id="regions-h" className="t-h2">
               Sales contacts by region
@@ -54,12 +56,12 @@ export default function EnquirePage({ searchParams }: PageProps<"/enquire">) {
               ))}
             </dl>
           </section>
-          <section id="unit-addresses" className="mt-48" aria-labelledby="addr-h">
+          <section id="unit-addresses" aria-labelledby="addr-h">
             <h2 id="addr-h" className="t-h2">
               Unit addresses
             </h2>
             <ul className="contact-list mt-16">
-              {[...units].reverse().map((u) => (
+              {[...units].sort((a, b) => a.longitude - b.longitude).map((u) => (
                 <li key={u.slug}>
                   <p style={{ fontWeight: 600 }}>{u.country}</p>
                   {u.address.lines.map((l) => (

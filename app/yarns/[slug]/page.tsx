@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import { Light } from "@/components/Stand";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import EnquiryForm from "@/components/EnquiryForm";
+import { Plate } from "@/components/Report";
+import RunningHead from "@/components/RunningHead";
 import { Breadcrumb, DownloadItem, Value } from "@/components/ui";
 import { units, yarnBySlug, yarns } from "@/content/data";
 
@@ -33,6 +34,7 @@ export default async function YarnPage({ params }: PageProps<"/yarns/[slug]">) {
 
   return (
     <>
+      <RunningHead title={y.name} />
       <Breadcrumb
         items={[
           { label: "Yarns", href: "/yarns" },
@@ -40,8 +42,8 @@ export default async function YarnPage({ params }: PageProps<"/yarns/[slug]">) {
           { label: y.name },
         ]}
       />
-      <div className="wrap yarn-layout" style={{ paddingTop: 32 }}>
-        <div>
+      <div className="wrap yarn-layout yarn-head">
+        <div className="yarn-main">
           <div className="tags">
             <span className="tag">{y.endUse === "knitting" ? "Knitting" : "Weaving"}</span>
             <span className="tag">{y.finish}</span>
@@ -51,24 +53,26 @@ export default async function YarnPage({ params }: PageProps<"/yarns/[slug]">) {
               </span>
             ))}
           </div>
-          <h1 className="t-stand mt-16">{y.name}</h1>
-          <p className="t-lead t-slate mt-16">{y.line}</p>
+          <h1 className="yarn-h1 mt-16">{y.name}</h1>
+          <p className="t-lead mt-16 measure">{y.line}</p>
 
-          <Light
+          <Plate
+            fig={1}
             img={y.photo}
-            className="split-light__photo mt-32"
+            caption={`${y.photoPlate}.`}
             sizes="(min-width: 1200px) 660px, (min-width: 1024px) 55vw, 100vw"
             priority
           />
-          <p className="plate">
-            <span>{y.photoPlate}</span>
-          </p>
 
-          <section className="mt-48" aria-labelledby="spec-title">
-            <h2 id="spec-title" className="t-h2">
+          <section aria-labelledby="spec-title" data-chapter="Specification">
+            <h2 id="spec-title" className="sr-only">
               Specification
             </h2>
-            <table className="spec mt-16">
+            <p className="table-cap" aria-hidden="true">
+              <b>Table 1</b> Specification. Grey bars mark values that will come from Indorama’s
+              spec sheets.
+            </p>
+            <table className="spec">
               <tbody>
                 <tr>
                   <th scope="row">Fibre and process</th>
@@ -114,28 +118,25 @@ export default async function YarnPage({ params }: PageProps<"/yarns/[slug]">) {
                 </tr>
               </tbody>
             </table>
-            <p className="t-small t-slate mt-16">
-              Grey bars mark values that will come from Indorama’s spec sheets.
-            </p>
           </section>
 
-          <section className="mt-48" aria-labelledby="benefit-title">
-            <h2 id="benefit-title" className="t-h2">
+          <section aria-labelledby="benefit-title" data-chapter={y.benefitHeading}>
+            <h2 id="benefit-title" className="t-statement">
               {y.benefitHeading}
             </h2>
             <p className="mt-16 measure">{y.benefit}</p>
-            <p className="mt-16">
+            <p className="mt-8">
               <Link href="/why-veola" className="text-link">
                 Why compact yarn runs better
               </Link>
             </p>
           </section>
 
-          <section className="mt-48" aria-labelledby="fabrics-title">
-            <h2 id="fabrics-title" className="t-h2">
+          <section aria-labelledby="fabrics-title" data-chapter="Made for these fabrics">
+            <h2 id="fabrics-title" className="t-statement">
               Made for
             </h2>
-            <ul className="plinth__fabrics">
+            <ul className="fabric-list">
               {y.fabrics.map((f) => (
                 <li key={f}>{f}</li>
               ))}
@@ -151,7 +152,7 @@ export default async function YarnPage({ params }: PageProps<"/yarns/[slug]">) {
             </div>
           </div>
           <section className="mt-40" aria-labelledby="dl-title">
-            <h2 id="dl-title" className="t-label">
+            <h2 id="dl-title" className="dl-title">
               Downloads
             </h2>
             <div className="downloads mt-16">

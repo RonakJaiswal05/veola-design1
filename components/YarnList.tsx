@@ -2,7 +2,7 @@
 
 import Link from "next/link";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
-import { Light } from "@/components/Stand";
+import { Plate } from "@/components/Report";
 import { units, yarns, type EndUse, type UnitSlug } from "@/content/data";
 
 type Filters = { use: EndUse | "all"; unit: UnitSlug | "all" };
@@ -91,7 +91,13 @@ export function YarnListView({
         <ul className="yarn-rows mt-16">
           {shown.map((y, i) => (
             <li key={y.slug} className="yarn-row">
-              <Light img={y.photo} className="yarn-row__photo" sizes="(min-width: 900px) 240px, 100vw" priority={i === 0} />
+              <Plate
+                fig={i + 1}
+                img={y.photo}
+                caption={y.photoPlate}
+                sizes="(min-width: 900px) 240px, 100vw"
+                priority={i === 0}
+              />
               <div>
                 <h2 className="yarn-row__name">
                   <Link href={`/yarns/${y.slug}`}>{y.name}</Link>

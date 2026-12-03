@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import { Light } from "@/components/Stand";
+import { ChapterHead, Plate } from "@/components/Report";
+import RunningHead from "@/components/RunningHead";
 import { Breadcrumb, EnquiryBand, PageHead, Tbc } from "@/components/ui";
 import { newsItems, photos, site } from "@/content/data";
 
@@ -19,101 +20,103 @@ const timeline = [
 export default function AboutPage() {
   return (
     <>
-      <div className="wall wall--joints">
-        <Breadcrumb items={[{ label: "About" }]} />
-        <PageHead title="Veola, an Indorama product" />
-      </div>
+      <RunningHead title="About Veola" />
+      <Breadcrumb items={[{ label: "About" }]} />
+      <PageHead title="Veola, an Indorama product" />
 
-      <section className="wall wall-pad" aria-labelledby="name-h" style={{ paddingTop: 16 }}>
-        <div className="wrap split-light">
-          <div>
-            <h2 id="name-h" className="t-stand">
-              The name
-            </h2>
-            <p className="t-lead mt-16 measure">
+      <section className="chapter chapter--tight" aria-labelledby="name-h" data-chapter="The name">
+        <div className="wrap">
+          <ChapterHead id="name-h" title="The name" />
+          <div className="spread">
+            <p className="t-lead measure">
               Veola takes its name from the violet, Viola, and from the viola, the string
               instrument. Its job is to bring harmony to the fabric.
             </p>
+            <dl className="name-defs">
+              <div>
+                <dt>Viola</dt>
+                <dd>The violet. The flower at the top of the Veola &ldquo;V&rdquo;.</dd>
+              </div>
+              <div>
+                <dt>viola</dt>
+                <dd>The string instrument, and the harmony Veola brings to the fabric.</dd>
+              </div>
+            </dl>
           </div>
-          <dl className="name-defs">
-            <div>
-              <dt className="t-display t-violet">Viola</dt>
-              <dd>The violet. The flower at the top of the Veola &ldquo;V&rdquo;.</dd>
-            </div>
-            <div>
-              <dt className="t-display t-violet">viola</dt>
-              <dd>The string instrument, and the harmony Veola brings to the fabric.</dd>
-            </div>
-          </dl>
         </div>
       </section>
 
-      <section className="floor wall-pad" aria-labelledby="indorama-h">
+      <section className="chapter chapter--alt" aria-labelledby="indorama-h" data-chapter="Indorama">
         <div className="wrap">
-          <Light
-            img={photos.headOffice}
-            className="wide-light"
-            sizes="(min-width: 1200px) 1200px, 100vw"
-            priority
-          />
-          <p className="plate">
-            <span>Office building, Indonesia unit, Purwakarta</span>
-          </p>
-        </div>
-        <div className="wrap split-light mt-48">
-          <div>
-            <h2 id="indorama-h" className="t-stand">
-              Indorama
-            </h2>
-            <p className="t-lead mt-16 measure">
-              Spun yarn is Indorama’s first business, started in 1975. Today Indorama is a
-              global materials group: essential materials, better lives.
-            </p>
-            <p className="mt-24">
-              <a className="link-indorama text-link" href={site.indoramaUrl} rel="noopener">
-                Visit indorama.com
-              </a>
-            </p>
+          <ChapterHead id="indorama-h" title="Indorama" />
+          <div className="lead-plate">
+            <Plate
+              fig={1}
+              img={photos.headOffice}
+              caption="Office building, Indonesia unit, Purwakarta."
+              sizes="(min-width: 1200px) 1200px, 100vw"
+            />
           </div>
-          <ol className="timeline" aria-label="Milestones">
-            {timeline.map((t) => (
-              <li key={t.year}>
-                <span className="timeline__year">{t.year}</span>
-                <span className="timeline__text">{t.text}</span>
-              </li>
-            ))}
-          </ol>
+          <div className="spread">
+            <div className="spread__text">
+              <p className="t-lead measure">
+                Spun yarn is Indorama’s first business, started in 1975. Today Indorama is a global
+                materials group: essential materials, better lives.
+              </p>
+              <p>
+                <a className="link-indorama text-link" href={site.indoramaUrl} rel="noopener">
+                  Visit indorama.com
+                </a>
+              </p>
+            </div>
+            <div>
+              <p className="table-cap" id="milestones-h">
+                <b>Table 1</b> Milestones
+              </p>
+              <ol className="rows rows--years" aria-labelledby="milestones-h">
+                {timeline.map((t) => (
+                  <li key={t.year}>
+                    <span className="rows__k">{t.year}</span>
+                    <span>{t.text}</span>
+                  </li>
+                ))}
+              </ol>
+            </div>
+          </div>
         </div>
       </section>
 
-      <section className="wall wall-pad" aria-labelledby="news-h">
+      <section className="chapter" aria-labelledby="news-h" data-chapter="News and trade fairs">
         <div className="wrap">
-          <h2 id="news-h" className="t-stand">
-            News and trade fairs
-          </h2>
+          <ChapterHead id="news-h" title="News and trade fairs" />
           {newsItems ? (
-            <ul className="rule-list mt-24">
+            <ul className="rows">
               {newsItems.map((n) => (
                 <li key={n.href}>
-                  <a href={n.href}>{n.title}</a> <span className="t-slate">{n.date}</span>
+                  <span className="t-slate">{n.date}</span>
+                  <a href={n.href}>{n.title}</a>
                 </li>
               ))}
             </ul>
           ) : (
-            <ul className="rule-list mt-24" aria-label="News, to be supplied">
-              {[1, 2, 3].map((n) => (
-                <li key={n} className="news-row">
-                  <span className="tbc-bar" style={{ ["--bar" as string]: "88px" }} aria-hidden="true" />
-                  <span className="tbc-bar" style={{ ["--bar" as string]: `${260 + n * 40}px` }} aria-hidden="true" />
-                </li>
-              ))}
-            </ul>
+            <>
+              <ul className="rows" aria-label="News, to be supplied">
+                {[1, 2, 3].map((n) => (
+                  <li key={n} className="news-row">
+                    <span className="tbc-bar" style={{ ["--bar" as string]: "88px" }} aria-hidden="true" />
+                    <span
+                      className="tbc-bar"
+                      style={{ ["--bar" as string]: `${260 + n * 40}px` }}
+                      aria-hidden="true"
+                    />
+                  </li>
+                ))}
+              </ul>
+              <p className="mt-16">
+                <Tbc label="News and the trade-fair calendar to be supplied by Indorama" />
+              </p>
+            </>
           )}
-          {!newsItems ? (
-            <p className="mt-16">
-              <Tbc label="News and the trade-fair calendar to be supplied by Indorama" />
-            </p>
-          ) : null}
         </div>
       </section>
       <EnquiryBand />

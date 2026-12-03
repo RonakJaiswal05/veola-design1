@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
+import RunningHead from "@/components/RunningHead";
 import YarnList, { YarnListView } from "@/components/YarnList";
 import { Breadcrumb, EnquiryBand, PageHead } from "@/components/ui";
 
@@ -13,14 +14,18 @@ export const metadata: Metadata = {
 export default function YarnsPage() {
   return (
     <>
-      <div className="wall wall--joints">
-        <Breadcrumb items={[{ label: "Yarns" }]} />
-        <PageHead
-          title="Veola yarns"
-          intro="Combed compact cotton, spun for knitting and weaving. Filter by end use or by the unit that makes it."
-        />
-      </div>
-      <section className="wrap" style={{ paddingBottom: "var(--section-pad)" }} aria-label="Yarn list">
+      <RunningHead title="Veola yarns" />
+      <Breadcrumb items={[{ label: "Yarns" }]} />
+      <PageHead
+        title="Veola yarns"
+        intro="Combed compact cotton, spun for knitting and weaving. Filter by end use or by the unit that makes it."
+      />
+      <section
+        className="wrap"
+        style={{ paddingBottom: "var(--section-pad)" }}
+        aria-label="Yarn list"
+        data-chapter="The range"
+      >
         <Suspense fallback={<YarnListView filters={{ use: "all", unit: "all" }} />}>
           <YarnList />
         </Suspense>

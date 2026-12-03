@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import { Light, Stations } from "@/components/Stand";
+import { Contents, ProcessTable } from "@/components/Chapters";
+import { ChapterHead, EmptyPlate, Plate } from "@/components/Report";
+import RunningHead from "@/components/RunningHead";
 import { Breadcrumb, DownloadItem, EnquiryBand, PageHead, Tbc, Value } from "@/components/ui";
 import { photos, qualityParameters, resources, units } from "@/content/data";
 
@@ -12,184 +14,163 @@ export const metadata: Metadata = {
 };
 
 const sections = [
-  { id: "process", label: "Process" },
-  { id: "contamination", label: "Contamination control" },
-  { id: "testing", label: "Testing" },
-  { id: "origin", label: "Cotton origin" },
-  { id: "certificates", label: "Certificates" },
+  { href: "#process", label: "Process" },
+  { href: "#contamination", label: "Contamination control" },
+  { href: "#testing", label: "Testing" },
+  { href: "#origin", label: "Cotton origin" },
+  { href: "#certificates", label: "Certificates" },
 ];
 
 export default function QualityPage() {
   const certs = resources.filter((r) => r.type === "Certificate");
   return (
     <>
-      <div className="wall wall--joints">
-        <Breadcrumb items={[{ label: "Quality & Traceability" }]} />
-        <PageHead title="From bale to cone, controlled">
-          <nav className="on-page mt-24" aria-label="On this page">
-            <ul>
-              {sections.map((s) => (
-                <li key={s.id}>
-                  <a href={`#${s.id}`}>{s.label}</a>
-                </li>
-              ))}
-            </ul>
-          </nav>
-        </PageHead>
-      </div>
+      <RunningHead title="Quality and traceability" />
+      <Breadcrumb items={[{ label: "Quality & Traceability" }]} />
+      <PageHead title="From bale to cone, controlled">
+        <Contents items={sections} />
+      </PageHead>
 
-      <section id="process" className="wall wall-pad" aria-labelledby="process-h" style={{ paddingTop: 16 }}>
+      <section id="process" className="chapter chapter--tight" aria-labelledby="process-h" data-chapter="Process">
         <div className="wrap">
-          <div className="wall-head">
-            <div>
-              <h2 id="process-h" className="t-stand">
-                Six stages, each removing or controlling something
-              </h2>
-              <p className="mt-16">
-                The sequence Veola follows, from the bale of documented origin to the conditioned
-                cone.
+          <ChapterHead
+            id="process-h"
+            title="Six stages, each removing or controlling something"
+            intro="The sequence Veola follows, from the bale of documented origin to the conditioned cone."
+          />
+          <ProcessTable fig={1} />
+        </div>
+      </section>
+
+      <section
+        id="contamination"
+        className="chapter chapter--alt"
+        aria-labelledby="contam-h"
+        data-chapter="Contamination control"
+      >
+        <div className="wrap">
+          <ChapterHead id="contam-h" title="Contamination control" />
+          <div className="spread">
+            <div className="spread__text">
+              <p className="t-lead">
+                Coloured contamination is detected optically and colourless contamination
+                ultrasonically, in the blowroom, before carding.
+              </p>
+              <dl className="rows">
+                <div>
+                  <dt>Optical detection</dt>
+                  <dd>Finds coloured contamination</dd>
+                </div>
+                <div>
+                  <dt>Ultrasonic detection</dt>
+                  <dd>Finds colourless contamination</dd>
+                </div>
+                <div>
+                  <dt>Detection at each unit</dt>
+                  <dd>
+                    <Tbc />
+                  </dd>
+                </div>
+              </dl>
+            </div>
+            <Plate
+              fig={2}
+              img={photos.iktBlowroom}
+              caption="Blowroom, Uzbekistan unit, Kokand."
+              sizes="(min-width: 1200px) 520px, (min-width: 900px) 45vw, 100vw"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="testing" className="chapter" aria-labelledby="testing-h" data-chapter="Testing">
+        <div className="wrap">
+          <ChapterHead
+            id="testing-h"
+            title="Testing"
+            intro="The quality parameters published for each Veola yarn. Values, test methods and the testing lab come from Indorama’s spec sheets."
+          />
+          <div className="spread spread--flip">
+            <div className="spread__text">
+              <p className="table-cap" aria-hidden="true">
+                <b>Table 1</b> Quality parameters
+              </p>
+              <table className="spec">
+                <caption className="sr-only">Quality parameters</caption>
+                <tbody>
+                  {qualityParameters.map((q) => (
+                    <tr key={q.short}>
+                      <th scope="row">
+                        {q.name}
+                        {q.short !== q.name ? ` (${q.short})` : ""}
+                      </th>
+                      <td>
+                        <Value v={q.value} bar width={150} />
+                      </td>
+                    </tr>
+                  ))}
+                </tbody>
+              </table>
+            </div>
+            <Plate
+              fig={3}
+              img={photos.labTester}
+              caption="Quality laboratory, Indonesia unit, Purwakarta."
+              sizes="(min-width: 1200px) 520px, (min-width: 900px) 45vw, 100vw"
+            />
+          </div>
+        </div>
+      </section>
+
+      <section id="origin" className="chapter chapter--alt" aria-labelledby="origin-h" data-chapter="Cotton origin">
+        <div className="wrap">
+          <ChapterHead id="origin-h" title="Cotton origin" />
+          <div className="spread">
+            <div className="spread__text">
+              <p className="t-lead">
+                Raw cotton origin is documented and can be shared with your sourcing and compliance
+                teams.
+              </p>
+              <dl className="rows">
+                <div>
+                  <dt>What is documented</dt>
+                  <dd>
+                    <Tbc />
+                  </dd>
+                </div>
+                <div>
+                  <dt>How documents are supplied</dt>
+                  <dd>
+                    <Tbc />
+                  </dd>
+                </div>
+              </dl>
+              <p>
+                <Link href="/enquire?type=Technical" className="text-link">
+                  Ask for origin documents for a lot
+                </Link>
               </p>
             </div>
-          </div>
-          <Stations detail />
-        </div>
-      </section>
-
-      <section id="contamination" className="floor wall-pad" aria-labelledby="contam-h">
-        <div className="wrap split-light">
-          <div>
-            <h2 id="contam-h" className="t-stand">
-              Contamination control
-            </h2>
-            <p className="t-lead mt-16">
-              Coloured contamination is detected optically and colourless contamination
-              ultrasonically, in the blowroom, before carding.
-            </p>
-            <dl className="def-rows mt-32">
-              <div>
-                <dt className="t-label">Optical detection</dt>
-                <dd>Finds coloured contamination</dd>
-              </div>
-              <div>
-                <dt className="t-label">Ultrasonic detection</dt>
-                <dd>Finds colourless contamination</dd>
-              </div>
-            </dl>
-            <p className="t-small t-slate mt-16">
-              Detection technology at each unit to be confirmed by Indorama.
-            </p>
-          </div>
-          <div>
-            <Light
-              img={photos.iktBlowroom}
-              className="split-light__photo"
-              sizes="(min-width: 1200px) 600px, (min-width: 900px) 50vw, 100vw"
-            />
-            <p className="plate">
-              <span>Blowroom, Uzbekistan unit, Kokand</span>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="testing" className="wall wall-pad" aria-labelledby="testing-h">
-        <div className="wrap split-light split-light--flip">
-          <div>
-            <h2 id="testing-h" className="t-stand">
-              Testing
-            </h2>
-            <p className="mt-16">
-              The quality parameters published for each Veola yarn. Values, test methods and the
-              testing lab come from Indorama’s spec sheets.
-            </p>
-            <table className="spec mt-32">
-              <caption className="sr-only">Quality parameters</caption>
-              <tbody>
-                {qualityParameters.map((q) => (
-                  <tr key={q.short}>
-                    <th scope="row">
-                      {q.name}
-                      {q.short !== q.name ? ` (${q.short})` : ""}
-                    </th>
-                    <td>
-                      <Value v={q.value} bar width={150} />
-                    </td>
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <div>
-            <Light
-              img={photos.labTester}
-              className="split-light__photo"
-              sizes="(min-width: 1200px) 600px, (min-width: 900px) 50vw, 100vw"
-            />
-            <p className="plate">
-              <span>Quality laboratory, Indonesia unit, Purwakarta</span>
-            </p>
-          </div>
-        </div>
-      </section>
-
-      <section id="origin" className="floor wall-pad" aria-labelledby="origin-h">
-        <div className="wrap split-light">
-          <div>
-            <h2 id="origin-h" className="t-stand">
-              Cotton origin
-            </h2>
-            <p className="t-lead mt-16">
-              Raw cotton origin is documented and can be shared with your sourcing and compliance
-              teams.
-            </p>
-            <dl className="def-rows mt-32">
-              <div>
-                <dt className="t-label">What is documented</dt>
-                <dd>
-                  <Tbc />
-                </dd>
-              </div>
-              <div>
-                <dt className="t-label">How documents are supplied</dt>
-                <dd>
-                  <Tbc />
-                </dd>
-              </div>
-            </dl>
-            <p className="mt-24">
-              <Link href="/enquire?type=Technical" className="text-link">
-                Ask for origin documents for a lot
-              </Link>
-            </p>
-          </div>
-          <div>
-            <Light
+            <Plate
+              fig={4}
               img={photos.iktField}
-              className="split-light__photo"
-              sizes="(min-width: 1200px) 600px, (min-width: 900px) 50vw, 100vw"
+              caption="Cotton at harvest, Uzbekistan."
+              sizes="(min-width: 1200px) 520px, (min-width: 900px) 45vw, 100vw"
             />
-            <p className="plate">
-              <span>Cotton at harvest, Uzbekistan</span>
-            </p>
           </div>
         </div>
       </section>
 
-      <section id="certificates" className="wall wall-pad" aria-labelledby="certs-h">
+      <section id="certificates" className="chapter" aria-labelledby="certs-h" data-chapter="Certificates">
         <div className="wrap">
-          <div className="wall-head">
-            <h2 id="certs-h" className="t-stand">
-              Certificates
-            </h2>
-            <Link href="/resources" className="text-link">
-              All spec sheets and certificates
-            </Link>
-          </div>
-          <div className="cert-wall">
-            <div className="empty-light cert-wall__photo">
-              <p>Scans of each unit’s current certificates to be supplied by Indorama.</p>
-            </div>
-            <div className="downloads cert-wall__list">
+          <ChapterHead
+            id="certs-h"
+            title="Certificates"
+            intro="Held by each unit, with validity dates."
+            link={{ href: "/resources", label: "All spec sheets and certificates" }}
+          />
+          <div className="spread spread--flip">
+            <div className="downloads">
               {certs.map((c) => (
                 <DownloadItem
                   key={c.id}
@@ -202,6 +183,11 @@ export default function QualityPage() {
                 />
               ))}
             </div>
+            <EmptyPlate
+              fig={5}
+              caption="Current certificates, by unit."
+              text="Scans of each unit’s current certificates to be supplied by Indorama"
+            />
           </div>
         </div>
       </section>

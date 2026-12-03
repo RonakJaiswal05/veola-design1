@@ -15,7 +15,7 @@ export default function ThankYouPage() {
         <circle cx="32" cy="32" r="30" fill="none" stroke="#14A8A6" strokeWidth="2" />
         <path d="M20 33l8 8 16-18" fill="none" stroke="#0B6E6C" strokeWidth="2.5" />
       </svg>
-      <h1 id="ty-h" className="t-h1 mt-24" style={{ maxWidth: "18em" }}>
+      <h1 id="ty-h" className="t-statement mt-24" style={{ maxWidth: "16em" }}>
         Thank you. Your enquiry is with our yarn team.
       </h1>
       <p className="t-lead mt-16 measure">

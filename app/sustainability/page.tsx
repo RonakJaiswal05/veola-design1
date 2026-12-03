@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import RunningHead from "@/components/RunningHead";
 import { Breadcrumb, EnquiryBand, PageHead, Tbc } from "@/components/ui";
 import { sustainabilityBlocks } from "@/content/data";
 
@@ -12,20 +13,23 @@ export const metadata: Metadata = {
 export default function SustainabilityPage() {
   return (
     <>
-      <div className="wall wall--joints">
-        <Breadcrumb items={[{ label: "Sustainability" }]} />
-        <PageHead
-          title="Measured, certified, published"
-          intro="We only publish what we can measure or certify. Each item links to its evidence."
-        />
-      </div>
-      <section className="wall wall-pad" aria-label="Sustainability items" style={{ paddingTop: 16 }}>
+      <RunningHead title="Sustainability" />
+      <Breadcrumb items={[{ label: "Sustainability" }]} />
+      <PageHead
+        title="Measured, certified, published"
+        intro="We only publish what we can measure or certify. Each item links to its evidence."
+      />
+      <section
+        className="chapter chapter--tight"
+        aria-label="Sustainability items"
+        data-chapter="Evidence"
+      >
         <div className="wrap">
-          <ul className="rule-list rule-list--ink">
+          <dl className="rows rows--big">
             {sustainabilityBlocks.map((b) => (
-              <li key={b.heading} className="sus-row">
-                <h2 className="t-stand">{b.heading}</h2>
-                <div>
+              <div key={b.heading}>
+                <dt className="rows__k">{b.heading}</dt>
+                <dd className="rows__v">
                   {b.evidence ? (
                     <p>{b.evidence}</p>
                   ) : (
@@ -34,15 +38,15 @@ export default function SustainabilityPage() {
                         Measured data or a valid certificate, with its date and a link to the
                         evidence.
                       </p>
-                      <p className="mt-8">
+                      <p>
                         <Tbc />
                       </p>
                     </>
                   )}
-                </div>
-              </li>
+                </dd>
+              </div>
             ))}
-          </ul>
+          </dl>
           <p className="notice mt-40 measure">
             This page stays short until Indorama supplies measured or certified items. Nothing is
             claimed here without its evidence.

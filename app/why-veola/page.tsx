@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import Link from "next/link";
-import Strand from "@/components/Strand";
 import { CompactDiagram, RingDiagram } from "@/components/SpinningDiagram";
-import { Light } from "@/components/Stand";
+import { ChapterHead, Plate } from "@/components/Report";
+import RunningHead from "@/components/RunningHead";
+import { YarnMacroStill } from "@/components/YarnMacro";
 import { Breadcrumb, EnquiryBand, PageHead, Tbc } from "@/components/ui";
 import { benefits, photos } from "@/content/data";
 
@@ -16,107 +17,95 @@ export const metadata: Metadata = {
 export default function WhyVeolaPage() {
   return (
     <>
-      <div className="wall wall--joints">
-        <Breadcrumb items={[{ label: "Why Veola" }]} />
-        <PageHead
-          title="Why compact yarn runs better"
-          intro="In conventional ring spinning, the edge fibres escape the twist and stick out of the yarn. Compact spinning condenses the fibres before they are twisted, so they are bound into the core."
+      <RunningHead title="Why compact yarn runs better" />
+      <Breadcrumb items={[{ label: "Why Veola" }]} />
+      <PageHead
+        title="Why compact yarn runs better"
+        intro="In conventional ring spinning, the edge fibres escape the twist and stick out of the yarn. Compact spinning condenses the fibres before they are twisted, so they are bound into the core."
+      />
+      <div className="wrap lead-plate">
+        <Plate
+          fig={1}
+          img={photos.draftingArms}
+          caption="Drafting arms on a spinning frame, Indonesia unit, Purwakarta."
+          className="lead-plate__plate"
+          sizes="(min-width: 1200px) 1200px, 100vw"
+          priority
         />
-        <div className="wrap">
-          <Light
-            img={photos.draftingArms}
-            className="wide-light"
-            sizes="(min-width: 1200px) 1200px, 100vw"
-            priority
-          />
-          <p className="plate">
-            <span>Drafting arms on a spinning frame, Indonesia unit, Purwakarta</span>
-          </p>
-        </div>
       </div>
 
-      <section className="wall wall-pad" aria-labelledby="compare-title">
-        <div className="wrap">
-          <div className="wall-head">
-            <h2 id="compare-title" className="t-stand">
-              The same cotton, two yarns
-            </h2>
-          </div>
-          <div className="compare">
-            <figure className="compare__item">
-              <figcaption>
-                <h3>Conventional ring yarn</h3>
-                <p>More protruding fibres, more hairiness.</p>
-              </figcaption>
-              <div className="compare__fig">
-                <Strand variant="ring" />
-              </div>
-            </figure>
-            <figure className="compare__item compare__item--veola">
-              <figcaption>
-                <h3>Veola compact yarn</h3>
-                <p>Fibres bound in, smoother surface.</p>
-              </figcaption>
-              <div className="compare__fig">
-                <Strand variant="compact" />
-              </div>
-            </figure>
-          </div>
-          <p className="t-small t-slate mt-16">
-            Drawn illustrations. Macro photographs of both yarns, side by side, are to be supplied
-            by Indorama.
-          </p>
-        </div>
+      <section
+        id="fig-2"
+        className="macro macro--still on-dark"
+        aria-labelledby="macro-title"
+        data-chapter="Fig. 2, the same cotton, two yarns"
+      >
+        <YarnMacroStill fig={2} link={false} />
       </section>
 
-      <section className="floor wall-pad" aria-labelledby="how-title">
+      <section className="chapter" aria-labelledby="how-title" data-chapter="Where the difference is made">
         <div className="wrap">
-          <div className="wall-head">
-            <div>
-              <h2 id="how-title" className="t-stand">
-                Where the difference is made
-              </h2>
-              <p className="mt-16">
-                The fibres leave the drafting rollers as a flat ribbon and are twisted into yarn. In
-                ring spinning the ribbon is twisted while it is still wide. In compact spinning it
-                is condensed first.
-              </p>
-            </div>
-          </div>
-          <div className="compare">
-            <figure className="compare__item diagram">
-              <h3>Ring spinning</h3>
-              <RingDiagram />
+          <ChapterHead
+            id="how-title"
+            title="Where the difference is made"
+            intro="The fibres leave the drafting rollers as a flat ribbon and are twisted into yarn. In ring spinning the ribbon is twisted while it is still wide. In compact spinning it is condensed first."
+          />
+          <div className="diagrams">
+            <figure className="diagram" id="fig-3a">
+              <div className="diagram__box">
+                <RingDiagram />
+              </div>
+              <figcaption className="plate__cap">
+                <a href="#fig-3a" className="plate__fig">
+                  Fig. 3a
+                </a>{" "}
+                Ring spinning: the ribbon is twisted while it is still wide.
+              </figcaption>
             </figure>
-            <figure className="compare__item compare__item--veola diagram">
-              <h3>Compact spinning</h3>
-              <CompactDiagram />
+            <figure className="diagram" id="fig-3b">
+              <div className="diagram__box">
+                <CompactDiagram />
+              </div>
+              <figcaption className="plate__cap">
+                <a href="#fig-3b" className="plate__fig">
+                  Fig. 3b
+                </a>{" "}
+                Compact spinning: the ribbon is condensed first.
+              </figcaption>
             </figure>
           </div>
         </div>
       </section>
 
-      <section className="wall wall--joints wall-pad" aria-labelledby="benefits-title">
+      <section
+        className="chapter chapter--alt"
+        aria-labelledby="benefits-title"
+        data-chapter="What it changes in your mill"
+      >
         <div className="wrap">
-          <div className="wall-head">
-            <h2 id="benefits-title" className="t-stand">
-              What it changes in your mill
-            </h2>
-            <Link href="/yarns" className="text-link">
-              Explore the yarns
-            </Link>
-          </div>
-          <div className="panels">
+          <ChapterHead
+            id="benefits-title"
+            title="What it changes in your mill"
+            link={{ href: "/yarns", label: "Explore the yarns" }}
+          />
+          <dl className="rows rows--big">
             {benefits.map((b) => (
-              <div key={b.heading} className="panel">
-                <h3>{b.heading}</h3>
-                <p>{b.text}</p>
-                <p className="mt-16">
-                  <Tbc label="Measured outcome to come from Indorama’s test data" />
-                </p>
+              <div key={b.heading}>
+                <dt className="rows__k">{b.heading}</dt>
+                <dd className="rows__v">
+                  <p className="t-lead">{b.text}</p>
+                  <p>
+                    <Tbc label="Measured outcome to come from Indorama’s test data" />
+                  </p>
+                </dd>
               </div>
             ))}
-          </div>
+          </dl>
+          <p className="mt-32">
+            <Link href="/quality-traceability" className="text-link">
+              How each stage is controlled
+            </Link>
+          </p>
         </div>
       </section>
       <EnquiryBand />

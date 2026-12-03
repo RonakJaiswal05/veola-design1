@@ -2,8 +2,9 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import Gallery from "@/components/Gallery";
-import { EmptyLight, Light } from "@/components/Stand";
-import { Breadcrumb, EnquiryBand, Tbc, Value } from "@/components/ui";
+import { ChapterHead, EmptyPlate, Plate } from "@/components/Report";
+import RunningHead from "@/components/RunningHead";
+import { Breadcrumb, EnquiryBand, PageHead, Tbc, Value } from "@/components/ui";
 import { unitBySlug, units } from "@/content/data";
 
 // Every param is prerendered from content/data.ts; navigation may block on the shell.
@@ -28,140 +29,135 @@ export default async function UnitPage({ params }: PageProps<"/manufacturing/[un
   const { unit } = await params;
   const u = unitBySlug(unit);
   if (!u) notFound();
-  const others = units.filter((o) => o.slug !== u.slug);
-  // The lead photograph is already on the wall above; the gallery shows the rest.
+  const others = [...units].sort((a, b) => a.longitude - b.longitude).filter((o) => o.slug !== u.slug);
+  // The lead photograph is already Fig. 1; the gallery shows the rest.
   const gallery = u.gallery.filter((g) => g.src !== u.photo?.src);
   const mapHref = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(u.mapQuery)}`;
 
   return (
     <>
-      <div className="wall wall--joints">
-        <Breadcrumb
-          items={[{ label: "Manufacturing", href: "/manufacturing" }, { label: u.country }]}
-        />
-        <div className="wrap wall-pad" style={{ paddingTop: 24 }}>
-          <div className="unit-top">
-            <div className="unit-top__sign">
-              <div className="sign__plate">
-                <h1 id="unit-title">{u.country}</h1>
-                <p className="sign__city">{u.city}</p>
-              </div>
-              <p className="mt-16">{u.entity}</p>
+      <RunningHead title={`${u.country} unit, ${u.cityShort}`} />
+      <Breadcrumb items={[{ label: "Manufacturing", href: "/manufacturing" }, { label: u.country }]} />
+      <PageHead title={u.country} intro={`${u.city}. ${u.entity}.`} />
+
+      <div className="wrap lead-plate unit-lead" data-chapter="Facts about this unit">
+        {u.photo ? (
+          <Plate
+            fig={1}
+            img={u.photo}
+            caption={`${u.entity}, ${u.cityShort}.`}
+            sizes="(min-width: 1200px) 800px, (min-width: 900px) 66vw, 100vw"
+            priority
+          />
+        ) : (
+          <EmptyPlate
+            fig={1}
+            caption={`${u.entity}, ${u.cityShort}.`}
+            text={`Photographs of the ${u.country} unit to be supplied by Indorama`}
+          />
+        )}
+        <section aria-labelledby="facts-title">
+          <p className="table-cap" id="facts-title">
+            <b>Table 1</b> Facts about this unit
+          </p>
+          <dl className="rows">
+            <div>
+              <dt>Established</dt>
+              <dd><Value v={u.facts.established} /></dd>
             </div>
-            {u.photo ? (
-              <Light
-                img={u.photo}
-                className="unit-top__photo"
-                sizes="(min-width: 1200px) 900px, (min-width: 900px) 75vw, 100vw"
-                priority
-              />
-            ) : (
-              <EmptyLight className="unit-top__photo" country={u.country} />
-            )}
-            <section className="unit-top__facts spec-card" aria-labelledby="facts-title">
-              <h2 id="facts-title" className="spec-card__title">
-                Facts about this unit
-              </h2>
-              <dl className="facts">
-                <div>
-                  <dt>Established</dt>
-                  <dd><Value v={u.facts.established} /></dd>
-                </div>
-                <div>
-                  <dt>Spindles</dt>
-                  <dd><Value v={u.facts.spindles} /></dd>
-                </div>
-                <div>
-                  <dt>Capacity (MT/year)</dt>
-                  <dd><Value v={u.facts.capacity} /></dd>
-                </div>
-                <div>
-                  <dt>Products</dt>
-                  <dd><Value v={u.facts.products} /></dd>
-                </div>
-              </dl>
-              {u.milestones.length ? (
-                <ul className="milestones">
-                  {u.milestones.map((m) => (
-                    <li key={m.year}>
-                      <span className="milestones__year">{m.year}</span> {m.text}
-                    </li>
-                  ))}
-                </ul>
-              ) : null}
-            </section>
-          </div>
-        </div>
+            <div>
+              <dt>Spindles</dt>
+              <dd><Value v={u.facts.spindles} /></dd>
+            </div>
+            <div>
+              <dt>Capacity (MT/year)</dt>
+              <dd><Value v={u.facts.capacity} /></dd>
+            </div>
+            <div>
+              <dt>Products</dt>
+              <dd><Value v={u.facts.products} /></dd>
+            </div>
+            {u.milestones.map((m) => (
+              <div key={m.year}>
+                <dt>{m.year}</dt>
+                <dd>{m.text}</dd>
+              </div>
+            ))}
+          </dl>
+        </section>
       </div>
 
-      <section className="wall-pad" aria-labelledby="roof-title">
-        <div className="wrap split-light">
-          <div>
-            <h2 id="roof-title" className="t-stand">
-              From bale to cone under one roof
-            </h2>
-            {u.description ? (
-              u.description.map((p, i) => (
-                <p key={i} className="mt-16 measure">
-                  {p}
+      <section className="chapter chapter--tight" aria-labelledby="roof-title" data-chapter="Under one roof">
+        <div className="wrap">
+          <ChapterHead id="roof-title" title="From bale to cone under one roof" />
+          <div className="spread">
+            <div className="spread__text">
+              {u.description ? (
+                u.description.map((p, i) => <p key={i}>{p}</p>)
+              ) : (
+                <p className="t-slate measure">
+                  Approved unit description to come from Indorama: two or three short paragraphs on
+                  the process, machinery and quality control at this unit.
                 </p>
-              ))
-            ) : (
-              <p className="mt-16 t-slate measure">
-                Approved unit description to come from Indorama: two or three short paragraphs on
-                the process, machinery and quality control at this unit.
+              )}
+              {u.draftFromOldSite ? (
+                <div className="draft">
+                  <h3>{u.draftFromOldSite.heading}</h3>
+                  <p>Draft content, to be reconfirmed by Indorama before launch.</p>
+                  <ul>
+                    {u.draftFromOldSite.items.map((i) => (
+                      <li key={i}>{i}</li>
+                    ))}
+                  </ul>
+                </div>
+              ) : null}
+            </div>
+            <div>
+              <p className="table-cap" id="process-title">
+                <b>Table 2</b> Process at this unit
               </p>
-            )}
-            <h3 className="t-label mt-32">Process at this unit</h3>
-            {u.processes ? (
-              <ul className="chips mt-8">
-                {u.processes.map((p) => (
-                  <li key={p} className="tag">
-                    {p}
-                  </li>
-                ))}
-              </ul>
-            ) : (
-              <p className="mt-8">
-                <Tbc />
-              </p>
-            )}
-            {u.draftFromOldSite ? (
-              <div className="notice mt-32">
-                <p style={{ fontWeight: 600 }}>{u.draftFromOldSite.heading}</p>
-                <p className="t-slate">Draft content, to be reconfirmed by Indorama before launch.</p>
-                <ul className="draft-list">
-                  {u.draftFromOldSite.items.map((i) => (
-                    <li key={i}>{i}</li>
+              {u.processes ? (
+                <ul className="process-list" aria-labelledby="process-title">
+                  {u.processes.map((p) => (
+                    <li key={p}>{p}</li>
                   ))}
                 </ul>
-              </div>
-            ) : null}
-          </div>
-          <div>
-            <h2 className="sr-only">Gallery</h2>
-            {gallery.length ? (
-              <>
-                <Gallery images={gallery} />
-                <p className="t-small t-slate mt-16">
-                  Photographs from the {u.country} unit.
+              ) : (
+                <p className="rows" style={{ paddingTop: 14 }}>
+                  <Tbc />
                 </p>
-              </>
-            ) : (
-              <p className="t-slate">
-                <Tbc label="Gallery of this unit to be supplied by Indorama" />
-              </p>
-            )}
+              )}
+            </div>
           </div>
         </div>
       </section>
 
-      <section className="floor wall-pad" aria-label="Certificates, address and contact">
-        <div className="wrap unit-contact">
+      <section className="chapter chapter--alt" aria-labelledby="gallery-title" data-chapter="Photographs">
+        <div className="wrap">
+          <ChapterHead
+            id="gallery-title"
+            title={`Photographs from the ${u.country} unit`}
+            intro={gallery.length ? "Select a photograph to see it larger." : undefined}
+          />
+          {gallery.length ? (
+            <Gallery images={gallery} />
+          ) : (
+            <EmptyPlate
+              fig={2}
+              caption={`${u.entity}, ${u.cityShort}.`}
+              text="Gallery of this unit to be supplied by Indorama"
+              className="lead-plate"
+            />
+          )}
+        </div>
+      </section>
+
+      <section className="chapter" aria-label="Certificates, address and contact" data-chapter="Contact">
+        <div className="wrap colophon">
           <div>
-            <h2 className="t-label">Certificates at this unit</h2>
+            <h2>Certificates at this unit</h2>
             {u.certificates ? (
-              <ul className="mt-8">
+              <ul>
                 {u.certificates.map((c) => (
                   <li key={c.name}>
                     <a href={c.href}>{c.name}</a>, valid until {c.validUntil}
@@ -169,7 +165,7 @@ export default async function UnitPage({ params }: PageProps<"/manufacturing/[un
                 ))}
               </ul>
             ) : (
-              <p className="mt-8">
+              <p>
                 <Tbc label="Certificate list with validity dates to be confirmed by Indorama" />
               </p>
             )}
@@ -178,8 +174,8 @@ export default async function UnitPage({ params }: PageProps<"/manufacturing/[un
             </p>
           </div>
           <div>
-            <h2 className="t-label">Address</h2>
-            <address className="mt-8" style={{ fontStyle: "normal" }}>
+            <h2>Address</h2>
+            <address>
               {u.address.lines.map((l) => (
                 <span key={l} style={{ display: "block" }}>
                   {l}
@@ -194,8 +190,8 @@ export default async function UnitPage({ params }: PageProps<"/manufacturing/[un
             </p>
           </div>
           <div>
-            <h2 className="t-label">Sales contact</h2>
-            <p className="mt-8">
+            <h2>Sales contact</h2>
+            <p>
               {u.salesContact ? (
                 <a href={`mailto:${u.salesContact.email}`}>{u.salesContact.name}</a>
               ) : (
@@ -207,20 +203,21 @@ export default async function UnitPage({ params }: PageProps<"/manufacturing/[un
             </Link>
           </div>
         </div>
+        <nav className="wrap mt-64" aria-labelledby="others-title">
+          <h2 id="others-title" className="table-cap">
+            The other units
+          </h2>
+          <ul className="other-units">
+            {others.map((o) => (
+              <li key={o.slug}>
+                <Link href={`/manufacturing/${o.slug}`}>
+                  {o.country}, {o.cityShort}
+                </Link>
+              </li>
+            ))}
+          </ul>
+        </nav>
       </section>
-
-      <nav className="section wrap" aria-label="Other units" style={{ paddingTop: 48, paddingBottom: 64 }}>
-        <p className="t-label">Other units</p>
-        <ul className="other-units">
-          {others.map((o) => (
-            <li key={o.slug}>
-              <Link href={`/manufacturing/${o.slug}`}>
-                {o.country}, {o.cityShort}
-              </Link>
-            </li>
-          ))}
-        </ul>
-      </nav>
       <EnquiryBand />
     </>
   );

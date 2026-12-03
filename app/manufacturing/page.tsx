@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
-import Link from "next/link";
-import { Light, Stations, UnitSigns } from "@/components/Stand";
+import { ProcessTable, UnitsGrid } from "@/components/Chapters";
+import { ChapterHead, Plate } from "@/components/Report";
+import RunningHead from "@/components/RunningHead";
 import { Breadcrumb, EnquiryBand, PageHead } from "@/components/ui";
-import { photos, units } from "@/content/data";
+import { photos } from "@/content/data";
 
 export const metadata: Metadata = {
   title: "Manufacturing",
@@ -14,49 +15,41 @@ export const metadata: Metadata = {
 export default function ManufacturingPage() {
   return (
     <>
-      <div className="wall wall--joints">
-        <Breadcrumb items={[{ label: "Manufacturing" }]} />
-        <PageHead
-          title="Three units, one standard"
-          intro="Veola and Indorama spun yarns are made in Indonesia, Uzbekistan and Turkey, under one quality system."
+      <RunningHead title="Manufacturing" />
+      <Breadcrumb items={[{ label: "Manufacturing" }]} />
+      <PageHead
+        title="Three units, one standard"
+        intro="Veola and Indorama spun yarns are made in Indonesia, Uzbekistan and Turkey, under one quality system."
+      />
+      <div className="wrap lead-plate">
+        <Plate
+          fig={1}
+          img={photos.millAisle}
+          caption="Spinning hall, Indonesia unit, Purwakarta."
+          sizes="(min-width: 1200px) 1200px, 100vw"
+          priority
         />
-        <div className="wrap">
-          <Light
-            img={photos.millAisle}
-            className="wide-light"
-            sizes="(min-width: 1200px) 1200px, 100vw"
-            priority
-          />
-          <p className="plate">
-            <span>Spinning hall, Indonesia unit, Purwakarta</span>
-          </p>
-        </div>
       </div>
 
-      <section className="wall wall-pad" aria-labelledby="units-title">
+      <section className="chapter chapter--tight" aria-labelledby="units-title" data-chapter="The units">
         <div className="wrap">
-          <div className="wall-head">
-            <div>
-              <h2 id="units-title" className="t-stand">
-                West to east, from Thrace to Java
-              </h2>
-            </div>
-          </div>
-          <UnitSigns units={units} />
+          <ChapterHead id="units-title" title="West to east, from Thrace to Java" />
+          <UnitsGrid fig={2} />
         </div>
       </section>
 
-      <section className="wall wall-pad" aria-labelledby="system-title">
+      <section
+        className="chapter chapter--alt"
+        aria-labelledby="system-title"
+        data-chapter="One quality system"
+      >
         <div className="wrap">
-          <div className="wall-head">
-            <h2 id="system-title" className="t-stand">
-              One quality system, bale to cone
-            </h2>
-            <Link href="/quality-traceability" className="text-link">
-              Quality and traceability
-            </Link>
-          </div>
-          <Stations />
+          <ChapterHead
+            id="system-title"
+            title="One quality system, bale to cone"
+            link={{ href: "/quality-traceability", label: "Quality and traceability" }}
+          />
+          <ProcessTable fig={3} />
         </div>
       </section>
       <EnquiryBand />

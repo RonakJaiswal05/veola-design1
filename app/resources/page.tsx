@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import ResourceList, { ResourceListView } from "@/components/ResourceList";
+import RunningHead from "@/components/RunningHead";
 import { Breadcrumb, EnquiryBand, PageHead } from "@/components/ui";
 
 export const metadata: Metadata = {
@@ -13,14 +14,18 @@ export const metadata: Metadata = {
 export default function ResourcesPage() {
   return (
     <>
-      <div className="wall wall--joints">
-        <Breadcrumb items={[{ label: "Resources" }]} />
-        <PageHead
-          title="Spec sheets and certificates"
-          intro="One list of every Veola document. PDFs open without a form. Expired certificates are removed automatically."
-        />
-      </div>
-      <section className="wrap" style={{ paddingBottom: "var(--section-pad)" }} aria-label="Documents">
+      <RunningHead title="Spec sheets and certificates" />
+      <Breadcrumb items={[{ label: "Resources" }]} />
+      <PageHead
+        title="Spec sheets and certificates"
+        intro="One list of every Veola document. PDFs open without a form. Expired certificates are removed automatically."
+      />
+      <section
+        className="wrap"
+        style={{ paddingBottom: "var(--section-pad)" }}
+        aria-label="Documents"
+        data-chapter="Documents"
+      >
         <Suspense fallback={<ResourceListView f={{ type: "all", yarn: "all", unit: "all" }} />}>
           <ResourceList />
         </Suspense>
